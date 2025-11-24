@@ -27,7 +27,9 @@ import {
   Settings2,
   GripVertical,
   Eye,
-  EyeOff
+  EyeOff,
+  FileText,
+  RotateCcw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -73,6 +75,12 @@ interface Column {
   width?: string;
 }
 
+interface FilterOption {
+  id: string;
+  label: string;
+  icon: React.ElementType;
+}
+
 export default function ProductsPage() {
   const [location, setLocation] = useLocation();
   const [match, params] = useRoute("/warehouse/products/:id");
@@ -95,6 +103,23 @@ export default function ProductsPage() {
   ]);
   const [showColumnManager, setShowColumnManager] = useState(false);
   const [draggedColumn, setDraggedColumn] = useState<string | null>(null);
+  
+  // Filter visibility
+  const availableFilters: FilterOption[] = [
+    { id: "location", label: "Location", icon: MapPin },
+    { id: "product-name", label: "Product name", icon: Package },
+    { id: "description", label: "Description", icon: FileText },
+    { id: "product-type", label: "Product type", icon: Box },
+    { id: "category", label: "Category", icon: Layers },
+    { id: "quantity-range", label: "Quantity range", icon: Hash },
+    { id: "barcode", label: "Barcode", icon: Hash },
+    { id: "brand", label: "Brand", icon: Tag },
+  ];
+  
+  const [visibleFilters, setVisibleFilters] = useState<string[]>([
+    "location", "product-type", "category", "quantity-range"
+  ]);
+  const [showFilterManager, setShowFilterManager] = useState(false);
   
   const { toast } = useToast();
 
@@ -172,6 +197,18 @@ export default function ProductsPage() {
     setColumns(newCols);
   };
 
+  const toggleFilterVisibility = (filterId: string) => {
+    setVisibleFilters(filters =>
+      filters.includes(filterId)
+        ? filters.filter(f => f !== filterId)
+        : [...filters, filterId]
+    );
+  };
+
+  const resetFilters = () => {
+    setVisibleFilters(["location", "product-type", "category", "quantity-range"]);
+  };
+
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] -m-6">
       {/* Breadcrumb Row */}
@@ -201,10 +238,41 @@ export default function ProductsPage() {
         
         <div className="h-6 w-px bg-border mx-1" />
 
-        <Button variant="outline" size="sm" className="h-9 border-dashed text-muted-foreground hover:text-foreground">
-          <Settings2 className="h-4 w-4 mr-2" />
-          All filters
-        </Button>
+        <DropdownMenu open={showFilterManager} onOpenChange={setShowFilterManager}>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm" className="h-9 border-dashed text-muted-foreground hover:text-foreground">
+              <Settings2 className="h-4 w-4 mr-2" />
+              All filters
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="start">
+            <DropdownMenuLabel className="text-xs uppercase font-semibold">Available Filters</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {availableFilters.map((filter) => (
+              <DropdownMenuItem
+                key={filter.id}
+                onSelect={(e) => e.preventDefault()}
+                onClick={() => toggleFilterVisibility(filter.id)}
+                className="cursor-pointer"
+              >
+                <Checkbox
+                  checked={visibleFilters.includes(filter.id)}
+                  className="mr-2"
+                  onClick={(e) => e.stopPropagation()}
+                />
+                {filter.label}
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={resetFilters}
+              className="text-xs justify-center text-muted-foreground cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3 mr-1" />
+              Reset filters
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
         <Button 
           variant="outline" 
@@ -216,19 +284,24 @@ export default function ProductsPage() {
           Columns
         </Button>
 
-        <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
-          <MapPin className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
-          Location
-          <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
-        </Button>
+        {visibleFilters.includes("location") && (
+          <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
+            <MapPin className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
+            Location
+            <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
+          </Button>
+        )}
 
-        <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
-          <Box className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
-          Product type
-          <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
-        </Button>
+        {visibleFilters.includes("product-type") && (
+          <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
+            <Box className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
+            Product type
+            <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
+          </Button>
+        )}
 
-        <DropdownMenu>
+        {visibleFilters.includes("category") && (
+          <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className={cn("h-9 font-normal", selectedCategories.length > 0 ? "text-primary bg-primary/10" : "text-muted-foreground")}>
                 <Layers className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
@@ -268,13 +341,16 @@ export default function ProductsPage() {
                     Clear Filters
                 </DropdownMenuItem>
             </DropdownMenuContent>
-        </DropdownMenu>
+          </DropdownMenu>
+        )}
 
-        <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
-          <Hash className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
-          Quantity range
-          <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
-        </Button>
+        {visibleFilters.includes("quantity-range") && (
+          <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
+            <Hash className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
+            Quantity range
+            <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
+          </Button>
+        )}
 
         <div className="flex-1" />
 
