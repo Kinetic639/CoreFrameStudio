@@ -140,6 +140,19 @@ export default function ProductsPage() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] -m-6">
+      {/* Breadcrumb Row */}
+      <div className="bg-background border-b px-6 py-2 flex items-center text-sm text-muted-foreground shrink-0 h-9">
+        <Link href="/warehouse/products">
+          <a className="hover:text-foreground cursor-pointer transition-colors">Products</a>
+        </Link>
+        {selectedId && selectedProduct && (
+          <>
+            <span className="mx-2 text-muted-foreground/50">/</span>
+            <span className="text-foreground font-medium truncate">{selectedProduct.name}</span>
+          </>
+        )}
+      </div>
+
       {/* Top Filter Bar - Mimicking InFlow */}
       <div className="bg-background border-b px-4 py-2 flex items-center gap-2 overflow-x-auto shrink-0 min-h-[56px]">
         <div className="relative w-64 shrink-0">
