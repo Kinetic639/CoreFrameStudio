@@ -255,3 +255,115 @@ export const alerts = [
     action: "Generate Orders"
   }
 ];
+
+export type BusinessAccount = {
+  id: string;
+  name: string;
+  partnerType: "client" | "vendor";
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  country: string;
+  status: "Active" | "Inactive" | "Suspended";
+  creditLimit?: number;
+  paymentTerms?: string;
+  taxId?: string;
+  website?: string;
+  industry?: string;
+  lastUpdated: string;
+};
+
+export type Contact = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  title?: string;
+  company?: string;
+  scope: "private" | "public";
+  createdBy?: string;
+  notes?: string;
+  lastUpdated: string;
+};
+
+const clientCompanies = [
+  "Acme Manufacturing",
+  "Global Industries",
+  "Tech Solutions Inc",
+  "Premier Distributors",
+  "Advanced Supply Co",
+  "Dynamic Traders Ltd",
+  "Future Commerce",
+  "Elite Enterprise",
+  "Quantum Logistics",
+  "Apex Holdings"
+];
+
+const vendorCompanies = [
+  "Industrial Supplies Co",
+  "Tech Components Ltd",
+  "Premier Manufacturing",
+  "Global Parts Inc",
+  "Advanced Logistics",
+  "Supply Chain Masters",
+  "Distribution Hub",
+  "Commerce Partners",
+  "Trade Solutions",
+  "Wholesale Direct"
+];
+
+export const businessAccounts: BusinessAccount[] = [
+  ...clientCompanies.map((name, i) => ({
+    id: `client-${i + 1}`,
+    name,
+    partnerType: "client" as const,
+    email: `contact@${name.toLowerCase().replace(/\s+/g, '')}.com`,
+    phone: `+1-${Math.floor(Math.random() * 9000000000) + 1000000000}`,
+    address: `${Math.floor(Math.random() * 9999) + 1} Business Street`,
+    city: ["New York", "Los Angeles", "Chicago", "Houston", "Phoenix"][i % 5],
+    country: "USA",
+    status: i % 10 === 0 ? "Inactive" : "Active",
+    creditLimit: Math.floor(Math.random() * 500000) + 50000,
+    paymentTerms: ["Net 30", "Net 60", "Net 90"][i % 3],
+    website: `www.${name.toLowerCase().replace(/\s+/g, '')}.com`,
+    industry: ["Manufacturing", "Distribution", "Retail", "Technology"][i % 4],
+    lastUpdated: new Date().toISOString()
+  })),
+  ...vendorCompanies.map((name, i) => ({
+    id: `vendor-${i + 1}`,
+    name,
+    partnerType: "vendor" as const,
+    email: `sales@${name.toLowerCase().replace(/\s+/g, '')}.com`,
+    phone: `+1-${Math.floor(Math.random() * 9000000000) + 1000000000}`,
+    address: `${Math.floor(Math.random() * 9999) + 1} Industrial Avenue`,
+    city: ["Newark", "Chicago", "Dallas", "Los Angeles", "Seattle"][i % 5],
+    country: "USA",
+    status: i % 8 === 0 ? "Suspended" : "Active",
+    paymentTerms: ["Net 45", "Net 60", "COD"][i % 3],
+    taxId: `XX-${Math.floor(Math.random() * 99999999)}`,
+    website: `www.${name.toLowerCase().replace(/\s+/g, '')}.com`,
+    industry: ["Manufacturing", "Distribution", "Components", "Logistics"][i % 4],
+    lastUpdated: new Date().toISOString()
+  }))
+];
+
+export const contacts: Contact[] = [
+  { id: "c-1", firstName: "John", lastName: "Anderson", email: "john.anderson@email.com", phone: "+1-5551234567", title: "Manager", company: "Acme Manufacturing", scope: "public", lastUpdated: new Date().toISOString() },
+  { id: "c-2", firstName: "Sarah", lastName: "Johnson", email: "sarah.j@email.com", phone: "+1-5552345678", title: "Director", company: "Global Industries", scope: "public", lastUpdated: new Date().toISOString() },
+  { id: "c-3", firstName: "Michael", lastName: "Chen", email: "m.chen@personal.com", phone: "+1-5553456789", title: "Consultant", scope: "private", lastUpdated: new Date().toISOString() },
+  { id: "c-4", firstName: "Emma", lastName: "Wilson", email: "emma.wilson@company.com", phone: "+1-5554567890", title: "Account Manager", company: "Tech Solutions Inc", scope: "public", lastUpdated: new Date().toISOString() },
+  { id: "c-5", firstName: "David", lastName: "Martinez", email: "d.martinez@email.com", phone: "+1-5555678901", title: "Sales Lead", company: "Premier Distributors", scope: "public", lastUpdated: new Date().toISOString() },
+  ...Array.from({ length: 15 }).map((_, i) => ({
+    id: `c-${i + 6}`,
+    firstName: ["Alice", "Bob", "Carol", "Dennis", "Eve", "Frank"][i % 6],
+    lastName: ["Brown", "Davis", "Garcia", "Lee", "Harris", "Martin"][Math.floor(i / 6) % 6],
+    email: `contact${i}@email.com`,
+    phone: `+1-555${String(Math.floor(Math.random() * 9000000) + 1000000).padStart(7, '0')}`,
+    title: ["Manager", "Director", "Coordinator", "Specialist"][i % 4],
+    company: i % 2 === 0 ? clientCompanies[i % clientCompanies.length] : undefined,
+    scope: i % 3 === 0 ? "private" : "public",
+    lastUpdated: new Date().toISOString()
+  }))
+];

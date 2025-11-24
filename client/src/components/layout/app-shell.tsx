@@ -176,7 +176,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {!collapsed && (
               <div className="flex flex-col overflow-hidden">
                 <span className="font-bold text-sidebar-foreground text-lg truncate">CoreFrame WMS</span>
-                <span className="text-xs text-sidebar-foreground/60 truncate">Acme Manufacturing Inc.</span>
               </div>
             )}
             <Button 
@@ -188,16 +187,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {collapsed ? <ChevronRight className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </Button>
           </div>
-
-          {/* Branch Selector */}
-          {!collapsed && (
-            <div className="px-4 mb-4">
-              <div className="bg-sidebar-accent/50 rounded-md p-2 text-xs text-sidebar-foreground/80 flex items-center justify-between cursor-pointer hover:bg-sidebar-accent transition-colors border border-sidebar-border">
-                <span className="truncate">Main Warehouse - Chicago</span>
-                <ChevronDown className="h-3 w-3 opacity-50" />
-              </div>
-            </div>
-          )}
 
           {/* Navigation */}
           <div className="flex-1 overflow-y-auto py-2 px-2 space-y-2">
@@ -566,12 +555,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Status Bar */}
           <footer className="h-8 bg-sidebar text-sidebar-foreground/80 text-xs flex items-center justify-between px-4 shrink-0 select-none">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
+              <select className="bg-sidebar border border-sidebar-border rounded px-2 py-1 text-xs text-sidebar-foreground cursor-pointer hover:bg-sidebar-accent transition-colors">
+                <option>Main Warehouse - Chicago</option>
+                <option>Branch 2 - New York</option>
+                <option>Branch 3 - Los Angeles</option>
+              </select>
               <div className="h-2 w-2 rounded-full bg-sidebar-accent animate-pulse"></div>
               <span>Connected</span>
-            </div>
-            <div className="hidden md:block opacity-70">
-              Acme Manufacturing Inc. / Main Warehouse - Chicago
             </div>
             <div className="opacity-70">
               Synced 2 minutes ago

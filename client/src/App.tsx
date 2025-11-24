@@ -6,6 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import ProductsPage from "@/pages/products";
+import ClientsPage from "@/pages/clients";
+import SuppliersPage from "@/pages/suppliers";
+import ContactsPage from "@/pages/contacts";
 import ProductDetailPage from "@/pages/product-detail";
 import { AppShell } from "@/components/layout/app-shell";
 
@@ -19,6 +22,12 @@ function Router() {
         <Route path="/warehouse/products/:id" component={ProductsPage} />
         <Route path="/dashboard/warehouse/products" component={ProductsPage} />
         <Route path="/dashboard/warehouse/products/:id" component={ProductsPage} />
+        <Route path="/dashboard/warehouse/clients" component={ClientsPage} />
+        <Route path="/dashboard/warehouse/clients/:id" component={ClientsPage} />
+        <Route path="/dashboard/warehouse/suppliers/list" component={SuppliersPage} />
+        <Route path="/dashboard/warehouse/suppliers/list/:id" component={SuppliersPage} />
+        <Route path="/dashboard/teams/contacts" component={ContactsPage} />
+        <Route path="/dashboard/teams/contacts/:id" component={ContactsPage} />
         <Route path="/dashboard/warehouse/inventory/movements" component={NotFound} />
         <Route path="/dashboard/warehouse/locations" component={NotFound} />
         <Route path="/dashboard/warehouse/labels" component={NotFound} />
