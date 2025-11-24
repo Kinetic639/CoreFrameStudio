@@ -15,7 +15,11 @@ import {
   LogOut,
   Menu,
   X,
-  ChevronRight
+  ChevronRight,
+  Plus,
+  Truck,
+  FileText,
+  Settings
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
@@ -196,26 +200,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Sidebar Footer */}
-          <div className="p-4 border-t border-sidebar-border">
-            <div className={cn("flex items-center gap-3", collapsed && "justify-center")}>
-              <Avatar className="h-9 w-9 border border-sidebar-border">
-                <AvatarImage src="/avatar.png" />
-                <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground">JS</AvatarFallback>
-              </Avatar>
-              {!collapsed && (
-                <div className="flex flex-col overflow-hidden">
-                  <span className="text-sm font-medium text-sidebar-foreground truncate">John Smith</span>
-                  <span className="text-xs text-sidebar-foreground/60 truncate">Warehouse Manager</span>
-                </div>
-              )}
-              {!collapsed && (
-                <Button variant="ghost" size="icon" className="ml-auto h-8 w-8 text-sidebar-foreground/50 hover:text-sidebar-foreground">
-                  <LogOut className="h-4 w-4" />
-                </Button>
-              )}
-            </div>
-          </div>
         </aside>
 
         {/* Mobile Sidebar Overlay */}
@@ -276,6 +260,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Bell className="h-5 w-5" />
                 <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-red-500 rounded-full border border-background"></span>
               </Button>
+              
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="icon" className="h-9 w-9 bg-red-500 hover:bg-red-600 text-white border-red-600 hover:border-red-700">
+                    <Plus className="h-5 w-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel className="text-xs uppercase font-semibold text-muted-foreground">Quick Add</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="gap-2 cursor-pointer">
+                    <Package className="h-4 w-4" />
+                    <span>Add Product</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="gap-2 cursor-pointer">
+                    <Truck className="h-4 w-4" />
+                    <span>Create Transfer</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="gap-2 cursor-pointer">
+                    <FileText className="h-4 w-4" />
+                    <span>New Shipment</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="gap-2 cursor-pointer">
+                    <Users className="h-4 w-4" />
+                    <span>Add Supplier</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              
               <div className="h-8 w-px bg-border mx-1"></div>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
