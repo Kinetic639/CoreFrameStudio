@@ -224,10 +224,10 @@ export default function ProductsPage() {
         )}
       </div>
 
-      {/* Top Filter Bar - Mimicking InFlow */}
-      <div className="bg-background border-b px-4 py-2 flex items-center gap-2 overflow-x-auto shrink-0 min-h-[56px]">
-        <div className="relative w-64 shrink-0">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+      {/* Top Bar - Search & Actions */}
+      <div className="bg-background border-b px-4 py-2 flex items-center gap-2 shrink-0 h-12">
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input 
             placeholder="Search products..." 
             className="pl-9 h-9 bg-muted/30 border-input"
@@ -236,7 +236,7 @@ export default function ProductsPage() {
           />
         </div>
         
-        <div className="h-6 w-px bg-border mx-1" />
+        <div className="h-6 w-px bg-border" />
 
         <DropdownMenu open={showFilterManager} onOpenChange={setShowFilterManager}>
           <DropdownMenuTrigger asChild>
@@ -284,6 +284,24 @@ export default function ProductsPage() {
           Columns
         </Button>
 
+        <div className="flex-1" />
+
+        <div className="flex items-center gap-2">
+            <div className="flex items-center">
+                <Switch id="variants" size="sm" />
+                <Label htmlFor="variants" className="ml-2 text-xs text-muted-foreground font-normal whitespace-nowrap">Show variants</Label>
+            </div>
+            <Button variant="outline" size="sm" className="h-9">
+                <Plus className="h-4 w-4 mr-1" /> New
+            </Button>
+            <Button className="h-9 bg-amber-400 hover:bg-amber-500 text-amber-950 font-medium border border-amber-500/20">
+                Reorder
+            </Button>
+        </div>
+      </div>
+
+      {/* Filters Bar - Wrapping */}
+      <div className="bg-background border-b px-4 py-2 flex flex-wrap items-center gap-2 shrink-0">
         {visibleFilters.includes("location") && (
           <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
             <MapPin className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
@@ -351,21 +369,6 @@ export default function ProductsPage() {
             <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
           </Button>
         )}
-
-        <div className="flex-1" />
-
-        <div className="flex items-center gap-2">
-            <div className="flex items-center mr-2">
-                <Switch id="variants" size="sm" />
-                <Label htmlFor="variants" className="ml-2 text-xs text-muted-foreground font-normal whitespace-nowrap">Show variants</Label>
-            </div>
-            <Button variant="outline" size="sm" className="h-9">
-                <Plus className="h-4 w-4 mr-1" /> New
-            </Button>
-            <Button className="h-9 bg-amber-400 hover:bg-amber-500 text-amber-950 font-medium border border-amber-500/20">
-                Reorder
-            </Button>
-        </div>
       </div>
 
       {/* Column Manager Panel */}
