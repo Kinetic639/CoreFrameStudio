@@ -1,0 +1,484 @@
+# Sidebar Navigation Structure - CoreFrame WMS/VMI Application
+
+## Overview
+
+This document defines the complete sidebar navigation structure for the CoreFrame application. The sidebar uses a hierarchical, collapsible menu system where modules are organized into expandable groups with nested navigation links.
+
+## Sidebar Layout
+
+```
+┌─────────────────────────────────┐
+│ [Logo] CoreFrame WMS            │  ← Branding
+├─────────────────────────────────┤
+│ Organization Selector           │  ← Context switcher
+│ ▼ Acme Manufacturing Inc.       │
+│                                 │
+│ Branch Selector                 │  ← Branch switcher
+│ ▼ Main Warehouse - Chicago      │
+├─────────────────────────────────┤
+│                                 │
+│ NAVIGATION MENU (scrollable)    │  ← Main navigation
+│                                 │
+│ [See detailed structure below]  │
+│                                 │
+├─────────────────────────────────┤
+│ [Avatar] John Smith             │  ← User section
+│ Warehouse Manager               │
+│ [Logout]                        │
+└─────────────────────────────────┘
+```
+
+## Complete Navigation Structure
+
+### Visual Tree Representation
+
+```
+CoreFrame WMS (Logo)
+│
+├─ 🏠 Home                                    → /dashboard/start
+│
+├─ 📦 Warehouse (Green: #10b981)             [EXPANDABLE GROUP]
+│  ├─ Products                               → /dashboard/warehouse/products
+│  ├─ Locations                              → /dashboard/warehouse/locations
+│  ├─ Stock Movements                        → /dashboard/warehouse/movements
+│  ├─ Audits                                 → /dashboard/warehouse/audits
+│  ├─ Suppliers                              → /dashboard/warehouse/suppliers
+│  └─ Labels & Templates                     → /dashboard/warehouse/labels
+│
+├─ 👥 Teams (Purple: #8b5cf6)                [EXPANDABLE GROUP]
+│  ├─ Members                                → /dashboard/teams/members
+│  ├─ Chat                                   → /dashboard/teams/chat
+│  ├─ Kanban                                 → /dashboard/teams/kanban
+│  └─ Calendar                               → /dashboard/teams/calendar
+│
+├─ 🏢 Organization (Indigo: #6366f1)         [EXPANDABLE GROUP]
+│  ├─ Profile                                → /dashboard/organization/profile
+│  ├─ Branches                               → /dashboard/organization/branches
+│  └─ Users & Roles                          → /dashboard/organization/users
+│
+└─ 💬 Support                                [EXPANDABLE GROUP]
+   ├─ Help Center                            → /dashboard/support/help
+   ├─ Contact Support                        → /dashboard/support/contact
+   ├─ System Status                          → /dashboard/support/status
+   └─ Changelog                              → /dashboard/support/changelog
+```
+
+## Detailed Module Structure
+
+### 1. Home (Non-expandable)
+
+**Icon**: Home icon (🏠 or `Home` from Lucide)
+**Color**: Default/neutral
+**Route**: `/dashboard/start`
+**Always Visible**: Yes
+**Description**: Main dashboard with metrics, activity feed, and quick actions
+
+---
+
+### 2. Warehouse Module
+
+**Icon**: Package/Box icon (📦 or `Package` from Lucide)
+**Color**: Green `#10b981`
+**Expandable**: Yes (default: expanded)
+**Description**: Complete warehouse management system
+
+#### Sub-navigation Items:
+
+1. **Products**
+   - **Route**: `/dashboard/warehouse/products`
+   - **Icon**: `ShoppingBag` or `Box`
+   - **Description**: Product catalog management, inventory tracking
+   - **Badge**: Optional count of low-stock items
+
+2. **Locations**
+   - **Route**: `/dashboard/warehouse/locations`
+   - **Icon**: `MapPin` or `Warehouse`
+   - **Description**: Hierarchical warehouse location management
+
+3. **Stock Movements**
+   - **Route**: `/dashboard/warehouse/movements`
+   - **Icon**: `TrendingUp` or `ArrowRightLeft`
+   - **Description**: Inventory transactions, receipts, issues, transfers
+   - **Badge**: Optional count of pending movements
+
+4. **Audits**
+   - **Route**: `/dashboard/warehouse/audits`
+   - **Icon**: `ClipboardCheck` or `CheckSquare`
+   - **Description**: Inventory audits and cycle counts
+   - **Badge**: Optional count of active audits
+
+5. **Suppliers**
+   - **Route**: `/dashboard/warehouse/suppliers`
+   - **Icon**: `Truck` or `Users`
+   - **Description**: Supplier/vendor management, business accounts
+
+6. **Labels & Templates**
+   - **Route**: `/dashboard/warehouse/labels`
+   - **Icon**: `Tag` or `FileText`
+   - **Description**: Label printing and template management
+
+---
+
+### 3. Teams Module
+
+**Icon**: Users/People icon (👥 or `Users` from Lucide)
+**Color**: Purple `#8b5cf6`
+**Expandable**: Yes (default: collapsed)
+**Description**: Team collaboration and communication
+
+#### Sub-navigation Items:
+
+1. **Members**
+   - **Route**: `/dashboard/teams/members`
+   - **Icon**: `Users`
+   - **Description**: Team member management
+
+2. **Chat**
+   - **Route**: `/dashboard/teams/chat`
+   - **Icon**: `MessageSquare`
+   - **Description**: Team messaging and announcements
+   - **Badge**: Optional unread message count
+
+3. **Kanban**
+   - **Route**: `/dashboard/teams/kanban`
+   - **Icon**: `LayoutGrid` or `Trello`
+   - **Description**: Task board and project management
+
+4. **Calendar**
+   - **Route**: `/dashboard/teams/calendar`
+   - **Icon**: `Calendar`
+   - **Description**: Shared team calendar
+
+---
+
+### 4. Organization Module
+
+**Icon**: Building icon (🏢 or `Building2` from Lucide)
+**Color**: Indigo `#6366f1`
+**Expandable**: Yes (default: collapsed)
+**Description**: Organization-wide settings and administration
+
+#### Sub-navigation Items:
+
+1. **Profile**
+   - **Route**: `/dashboard/organization/profile`
+   - **Icon**: `Building`
+   - **Description**: Organization profile, logo, settings
+
+2. **Branches**
+   - **Route**: `/dashboard/organization/branches`
+   - **Icon**: `GitBranch` or `MapPin`
+   - **Description**: Branch/location management
+
+3. **Users & Roles**
+   - **Route**: `/dashboard/organization/users`
+   - **Icon**: `UserCog` or `Shield`
+   - **Description**: User management, roles, permissions
+
+---
+
+### 5. Support Module
+
+**Icon**: Help/Lifebuoy icon (💬 or `LifeBuoy` from Lucide)
+**Color**: Default/neutral
+**Expandable**: Yes (default: collapsed)
+**Description**: Help, documentation, and support resources
+
+#### Sub-navigation Items:
+
+1. **Help Center**
+   - **Route**: `/dashboard/support/help`
+   - **Icon**: `BookOpen` or `HelpCircle`
+   - **Description**: FAQ, documentation, tutorials
+
+2. **Contact Support**
+   - **Route**: `/dashboard/support/contact`
+   - **Icon**: `Mail` or `MessageCircle`
+   - **Description**: Submit support tickets
+
+3. **System Status**
+   - **Route**: `/dashboard/support/status`
+   - **Icon**: `Activity` or `Radio`
+   - **Description**: System health and uptime status
+
+4. **Changelog**
+   - **Route**: `/dashboard/support/changelog`
+   - **Icon**: `FileText` or `List`
+   - **Description**: Recent updates and release notes
+   - **Badge**: Optional "New" indicator
+
+---
+
+## Sidebar Behavior & Interactions
+
+### Expanded State (Default Desktop)
+
+- **Width**: ~240px - 280px
+- **Shows**: Full text labels for all items
+- **Module Groups**: Expandable/collapsible with chevron icon
+- **Active Indication**:
+  - Current page highlighted with background color
+  - Left border accent in module color
+  - Bold or different text weight
+- **Hover States**: Subtle background change on hover
+
+### Collapsed State (Icon-only)
+
+- **Width**: ~60px - 80px
+- **Shows**: Only icons
+- **Tooltips**: Show full label on hover
+- **Module Groups**: Collapsed, show icon only
+- **Expand Trigger**: Hover over sidebar or click toggle button
+
+### Toggle Button
+
+- **Location**: Top-right of sidebar or in header
+- **Icons**:
+  - Expanded: `ChevronsLeft` or `PanelLeftClose`
+  - Collapsed: `ChevronsRight` or `PanelLeftOpen`
+- **Action**: Toggle between expanded and collapsed states
+- **Persistence**: Save state in localStorage
+
+### Active Page Indication
+
+When user is on a page, the corresponding navigation item should:
+1. Have distinct background color (e.g., light blue or module color tint)
+2. Show left border accent bar (3-4px) in module color
+3. Use bold or semibold font weight
+4. If item is in collapsed group, auto-expand that group
+
+Example:
+```
+📦 Warehouse  ▼                    ← Group header (green text)
+   Products                        ← Normal state
+   │━━ Locations                   ← Active page (blue bg, green left border, bold)
+   Stock Movements                 ← Normal state
+```
+
+### Module Color Coding
+
+Each module group should display its accent color:
+- **Icon**: Tinted with module color
+- **Group Header Text**: Module color
+- **Active Border**: Module color for left accent
+- **Hover State**: Subtle tint of module color
+
+### Badges & Notifications
+
+Some items may show badges:
+- **Position**: Right side of item
+- **Types**:
+  - Count badge: Circle with number (e.g., "3" pending movements)
+  - Dot badge: Small colored dot (e.g., unread messages)
+  - Label badge: Small text (e.g., "New" for changelog)
+- **Colors**:
+  - Red for urgent/critical
+  - Orange for warnings
+  - Blue for informational
+  - Green for success/completed
+
+Example:
+```
+Stock Movements              [8]   ← Red badge with count
+Chat                         •     ← Blue dot for unread
+Changelog                   NEW    ← Green "NEW" label
+```
+
+### Keyboard Navigation
+
+- **Tab**: Move focus through navigation items
+- **Enter/Space**: Activate/navigate to item or toggle group
+- **Arrow Up/Down**: Navigate between items
+- **Arrow Right**: Expand collapsed group
+- **Arrow Left**: Collapse expanded group
+
+### Mobile Behavior
+
+On mobile/tablet screens:
+- **Default State**: Hidden (off-canvas)
+- **Trigger**: Hamburger menu button in header opens sidebar
+- **Overlay**: Sidebar slides in from left with backdrop overlay
+- **Close**: Click backdrop, swipe left, or click close button
+- **Width**: ~280px - 320px (fixed)
+
+## Implementation Structure
+
+### Component Hierarchy
+
+```typescript
+<Sidebar>
+  <SidebarHeader>
+    <Logo />
+    <OrganizationSelector />
+    <BranchSelector />
+  </SidebarHeader>
+
+  <SidebarNav> {/* Scrollable */}
+    <SidebarNavItem href="/dashboard/start" icon={Home}>
+      Home
+    </SidebarNavItem>
+
+    <SidebarNavGroup
+      title="Warehouse"
+      icon={Package}
+      color="#10b981"
+      defaultExpanded={true}
+    >
+      <SidebarNavItem href="/dashboard/warehouse/products" icon={ShoppingBag}>
+        Products
+      </SidebarNavItem>
+      {/* ... more items */}
+    </SidebarNavGroup>
+
+    <SidebarNavGroup title="Teams" icon={Users} color="#8b5cf6">
+      {/* ... items */}
+    </SidebarNavGroup>
+
+    <SidebarNavGroup title="Organization" icon={Building2} color="#6366f1">
+      {/* ... items */}
+    </SidebarNavGroup>
+
+    <SidebarNavGroup title="Support" icon={LifeBuoy}>
+      {/* ... items */}
+    </SidebarNavGroup>
+  </SidebarNav>
+
+  <SidebarFooter>
+    <UserMenu>
+      <UserAvatar />
+      <UserInfo name="John Smith" role="Warehouse Manager" />
+      <LogoutButton />
+    </UserMenu>
+  </SidebarFooter>
+</Sidebar>
+```
+
+### State Management
+
+```typescript
+interface SidebarState {
+  collapsed: boolean;              // Sidebar collapsed/expanded
+  expandedGroups: string[];        // Which module groups are expanded
+  activePath: string;              // Current active route
+}
+
+// Persist in localStorage
+const sidebarState = {
+  collapsed: false,
+  expandedGroups: ['warehouse'],   // Warehouse expanded by default
+  activePath: '/dashboard/warehouse/products'
+}
+```
+
+## Styling Guidelines
+
+### Typography
+
+- **Group Headers**: 12px-14px, uppercase or medium weight, module color
+- **Navigation Items**: 14px-16px, normal weight (bold when active)
+- **User Name**: 14px, medium weight
+- **User Role**: 12px, muted color
+
+### Spacing
+
+- **Vertical Padding**:
+  - Navigation items: 8px-12px
+  - Group headers: 12px-16px
+- **Horizontal Padding**:
+  - Expanded: 16px-20px
+  - Collapsed: 12px-16px (centered)
+- **Icon Size**: 20px-24px
+- **Icon-Text Gap**: 12px
+
+### Colors
+
+- **Background**: White or light gray (`bg-background`)
+- **Active Item**: Light blue or primary tint (`bg-accent`)
+- **Hover**: Subtle gray (`bg-accent/50`)
+- **Text**: Dark gray (`text-foreground`)
+- **Muted Text**: Medium gray (`text-muted-foreground`)
+- **Border**: Light gray separator between sections
+
+### Borders & Dividers
+
+- **Right Border**: 1px solid border color (separates from main content)
+- **Section Dividers**: Optional 1px line between user section and nav
+- **Active Left Border**: 3px-4px solid in module color
+
+## Responsive Breakpoints
+
+- **Desktop** (>= 1024px): Sidebar visible, can toggle collapsed
+- **Tablet** (768px - 1023px): Sidebar hidden by default, opens as overlay
+- **Mobile** (< 768px): Sidebar hidden, opens as full-width or near-full overlay
+
+## Animation & Transitions
+
+- **Sidebar Toggle**: 200-300ms ease-in-out
+- **Group Expand/Collapse**: 200ms ease
+- **Hover States**: 150ms ease
+- **Mobile Slide-in**: 250ms ease-out
+
+## Accessibility
+
+- **Semantic HTML**: `<nav>`, `<ul>`, `<li>` for navigation structure
+- **ARIA Labels**: `aria-label="Main navigation"`, `aria-current="page"` for active
+- **Keyboard Support**: Full keyboard navigation
+- **Focus Indicators**: Visible focus ring on interactive elements
+- **Screen Readers**: Announce expanded/collapsed state, active page
+
+## Example Use Cases
+
+### Use Case 1: User Navigating to Products
+1. User clicks "Products" under Warehouse module
+2. URL changes to `/dashboard/warehouse/products`
+3. "Products" item shows active state (highlighted, left border)
+4. Warehouse group remains expanded
+5. Breadcrumb in header updates to "Warehouse > Products"
+
+### Use Case 2: User Toggling Sidebar
+1. User clicks collapse button
+2. Sidebar animates to collapsed state (~60px width)
+3. Only icons visible, text hidden
+4. Module groups collapsed to single icon
+5. Hover over icon shows tooltip with label
+6. User preference saved to localStorage
+
+### Use Case 3: User Opening Support
+1. User clicks "Support" group header (currently collapsed)
+2. Group expands with smooth animation
+3. Sub-items slide down and become visible
+4. Chevron icon rotates from right to down
+5. Other groups remain in their current state
+
+### Use Case 4: Mobile User Opening Menu
+1. User taps hamburger menu in header
+2. Backdrop overlay fades in
+3. Sidebar slides in from left
+4. User can navigate normally
+5. Tap backdrop or navigate to page → sidebar closes
+
+## Summary for AI Implementation
+
+When implementing the sidebar navigation:
+
+1. **Create hierarchical structure** with 5 main sections: Home, Warehouse (6 items), Teams (4 items), Organization (3 items), Support (4 items)
+
+2. **Use proper routing** with Next.js `Link` component for all navigation items
+
+3. **Implement expand/collapse** functionality for module groups with state persistence
+
+4. **Add visual feedback** for active pages, hover states, and module colors
+
+5. **Make it responsive** with mobile overlay behavior
+
+6. **Use proper icons** from Lucide React library
+
+7. **Support keyboard navigation** for accessibility
+
+8. **Add smooth animations** for all state changes
+
+9. **Persist user preferences** (collapsed state, expanded groups) in localStorage
+
+10. **Sync with URL** - active state should reflect current route
+
+This navigation structure provides complete context for users, efficient access to all features, and maintains visual hierarchy through the module grouping system.

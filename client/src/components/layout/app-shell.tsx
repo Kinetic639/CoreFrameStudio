@@ -19,7 +19,20 @@ import {
   Plus,
   Truck,
   FileText,
-  Settings
+  Settings,
+  Home,
+  ShoppingBag,
+  Warehouse,
+  TrendingUp,
+  MessageSquare,
+  LayoutGrid,
+  Calendar,
+  GitBranch,
+  UserCog,
+  BookOpen,
+  Mail,
+  Activity,
+  List
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
@@ -103,7 +116,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<string[]>(["warehouse"]);
   const { toast } = useToast();
+
+  const toggleGroup = (groupId: string) => {
+    setExpandedGroups(prev =>
+      prev.includes(groupId) ? prev.filter(g => g !== groupId) : [...prev, groupId]
+    );
+  };
 
   const toggleSidebar = () => setCollapsed(!collapsed);
   const toggleMobile = () => setMobileOpen(!mobileOpen);
@@ -167,36 +187,120 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
 
           {/* Navigation */}
-          <div className="flex-1 overflow-y-auto py-2 px-2 space-y-6">
+          <div className="flex-1 overflow-y-auto py-2 px-2 space-y-2">
+            {/* Home */}
+            <SidebarItem 
+              icon={Home} 
+              label="Home" 
+              href="/" 
+              active={location === "/"} 
+              collapsed={collapsed} 
+            />
+
+            {/* Warehouse Group */}
             <div>
-              {!collapsed && <div className="px-2 mb-2 text-xs font-semibold text-sidebar-foreground/40 uppercase tracking-wider">Main</div>}
-              <SidebarItem 
-                icon={LayoutDashboard} 
-                label="Dashboard" 
-                href="/" 
-                active={location === "/"} 
-                collapsed={collapsed} 
-              />
+              <button
+                onClick={() => toggleGroup("warehouse")}
+                className={cn(
+                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors",
+                  expandedGroups.includes("warehouse") && "text-emerald-600"
+                )}
+              >
+                <Package className="h-5 w-5 shrink-0 text-emerald-600" />
+                {!collapsed && (
+                  <>
+                    <span className="text-sm font-medium flex-1 text-left">Warehouse</span>
+                    <ChevronDown className={cn("h-4 w-4 transition-transform", expandedGroups.includes("warehouse") ? "rotate-180" : "")} />
+                  </>
+                )}
+              </button>
+              {expandedGroups.includes("warehouse") && (
+                <div className="pl-2 space-y-1">
+                  <SidebarItem icon={ShoppingBag} label="Products" href="/warehouse/products" active={location.startsWith("/warehouse/products")} collapsed={collapsed} />
+                  <SidebarItem icon={MapPin} label="Locations" collapsed={collapsed} disabled />
+                  <SidebarItem icon={ArrowRightLeft} label="Stock Movements" collapsed={collapsed} disabled />
+                  <SidebarItem icon={ClipboardCheck} label="Audits" collapsed={collapsed} disabled />
+                  <SidebarItem icon={Truck} label="Suppliers" collapsed={collapsed} disabled />
+                  <SidebarItem icon={FileText} label="Labels & Templates" collapsed={collapsed} disabled />
+                </div>
+              )}
             </div>
 
+            {/* Teams Group */}
             <div>
-              {!collapsed && <div className="px-2 mb-2 text-xs font-semibold text-sidebar-foreground/40 uppercase tracking-wider">Warehouse</div>}
-              <SidebarItem 
-                icon={Package} 
-                label="Products" 
-                href="/warehouse/products" 
-                active={location.startsWith("/warehouse/products")} 
-                collapsed={collapsed} 
-              />
-              <SidebarItem icon={MapPin} label="Locations" collapsed={collapsed} disabled />
-              <SidebarItem icon={ArrowRightLeft} label="Stock Movements" collapsed={collapsed} disabled />
-              <SidebarItem icon={ClipboardCheck} label="Audits" collapsed={collapsed} disabled />
+              <button
+                onClick={() => toggleGroup("teams")}
+                className={cn(
+                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors",
+                  expandedGroups.includes("teams") && "text-purple-600"
+                )}
+              >
+                <Users className="h-5 w-5 shrink-0 text-purple-600" />
+                {!collapsed && (
+                  <>
+                    <span className="text-sm font-medium flex-1 text-left">Teams</span>
+                    <ChevronDown className={cn("h-4 w-4 transition-transform", expandedGroups.includes("teams") ? "rotate-180" : "")} />
+                  </>
+                )}
+              </button>
+              {expandedGroups.includes("teams") && (
+                <div className="pl-2 space-y-1">
+                  <SidebarItem icon={Users} label="Members" collapsed={collapsed} disabled />
+                  <SidebarItem icon={MessageSquare} label="Chat" collapsed={collapsed} disabled />
+                  <SidebarItem icon={LayoutGrid} label="Kanban" collapsed={collapsed} disabled />
+                  <SidebarItem icon={Calendar} label="Calendar" collapsed={collapsed} disabled />
+                </div>
+              )}
             </div>
 
+            {/* Organization Group */}
             <div>
-              {!collapsed && <div className="px-2 mb-2 text-xs font-semibold text-sidebar-foreground/40 uppercase tracking-wider">Organization</div>}
-              <SidebarItem icon={Users} label="Teams" collapsed={collapsed} disabled />
-              <SidebarItem icon={Building2} label="Suppliers" collapsed={collapsed} disabled />
+              <button
+                onClick={() => toggleGroup("organization")}
+                className={cn(
+                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors",
+                  expandedGroups.includes("organization") && "text-indigo-600"
+                )}
+              >
+                <Building2 className="h-5 w-5 shrink-0 text-indigo-600" />
+                {!collapsed && (
+                  <>
+                    <span className="text-sm font-medium flex-1 text-left">Organization</span>
+                    <ChevronDown className={cn("h-4 w-4 transition-transform", expandedGroups.includes("organization") ? "rotate-180" : "")} />
+                  </>
+                )}
+              </button>
+              {expandedGroups.includes("organization") && (
+                <div className="pl-2 space-y-1">
+                  <SidebarItem icon={Building2} label="Profile" collapsed={collapsed} disabled />
+                  <SidebarItem icon={GitBranch} label="Branches" collapsed={collapsed} disabled />
+                  <SidebarItem icon={UserCog} label="Users & Roles" collapsed={collapsed} disabled />
+                </div>
+              )}
+            </div>
+
+            {/* Support Group */}
+            <div>
+              <button
+                onClick={() => toggleGroup("support")}
+                className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors"
+              >
+                <LifeBuoy className="h-5 w-5 shrink-0" />
+                {!collapsed && (
+                  <>
+                    <span className="text-sm font-medium flex-1 text-left">Support</span>
+                    <ChevronDown className={cn("h-4 w-4 transition-transform", expandedGroups.includes("support") ? "rotate-180" : "")} />
+                  </>
+                )}
+              </button>
+              {expandedGroups.includes("support") && (
+                <div className="pl-2 space-y-1">
+                  <SidebarItem icon={BookOpen} label="Help Center" collapsed={collapsed} disabled />
+                  <SidebarItem icon={Mail} label="Contact Support" collapsed={collapsed} disabled />
+                  <SidebarItem icon={Activity} label="System Status" collapsed={collapsed} disabled />
+                  <SidebarItem icon={List} label="Changelog" collapsed={collapsed} disabled />
+                </div>
+              )}
             </div>
           </div>
 
