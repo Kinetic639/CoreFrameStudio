@@ -24,7 +24,10 @@ import {
   BarChart3,
   ArrowLeft,
   Package,
-  Settings2
+  Settings2,
+  GripVertical,
+  Eye,
+  EyeOff
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,18 +66,35 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
+interface Column {
+  id: string;
+  label: string;
+  visible: boolean;
+  width?: string;
+}
+
 export default function ProductsPage() {
   const [location, setLocation] = useLocation();
   const [match, params] = useRoute("/warehouse/products/:id");
   const selectedId = match ? params?.id : null;
 
   // URL Query Params State
-  // In a real app, we'd sync this with window.location.search
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   
   // Keep track of selected items for bulk actions
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  
+  // Column visibility and order
+  const [columns, setColumns] = useState<Column[]>([
+    { id: "product", label: "Product", visible: true },
+    { id: "category", label: "Category", visible: true },
+    { id: "sku", label: "SKU", visible: true },
+    { id: "quantity", label: "Quantity on hand", visible: true },
+    { id: "price", label: "Price", visible: true },
+  ]);
+  const [showColumnManager, setShowColumnManager] = useState(false);
+  const [draggedColumn, setDraggedColumn] = useState<string | null>(null);
   
   const { toast } = useToast();
 
@@ -138,6 +158,20 @@ export default function ProductsPage() {
     setLocation(`/warehouse/products${currentSearch}`);
   };
 
+  const toggleColumnVisibility = (columnId: string) => {
+    setColumns(cols => cols.map(c => 
+      c.id === columnId ? { ...c, visible: !c.visible } : c
+    ));
+  };
+
+  const moveColumn = (fromIndex: number, toIndex: number) => {
+    if (toIndex < 0 || toIndex >= columns.length) return;
+    const newCols = [...columns];
+    const [moved] = newCols.splice(fromIndex, 1);
+    newCols.splice(toIndex, 0, moved);
+    setColumns(newCols);
+  };
+
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] -m-6">
       {/* Breadcrumb Row */}
@@ -170,6 +204,16 @@ export default function ProductsPage() {
         <Button variant="outline" size="sm" className="h-9 border-dashed text-muted-foreground hover:text-foreground">
           <Settings2 className="h-4 w-4 mr-2" />
           All filters
+        </Button>
+
+        <Button 
+          variant="outline" 
+          size="sm" 
+          className="h-9 text-muted-foreground hover:text-foreground"
+          onClick={() => setShowColumnManager(!showColumnManager)}
+        >
+          <Layers className="h-4 w-4 mr-2" />
+          Columns
         </Button>
 
         <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
@@ -248,6 +292,55 @@ export default function ProductsPage() {
         </div>
       </div>
 
+      {/* Column Manager Panel */}
+      {showColumnManager && (
+        <div className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm lg:fixed" onClick={() => setShowColumnManager(false)}>
+          <div className="absolute left-0 top-0 bottom-0 w-64 bg-background shadow-lg border-r" onClick={e => e.stopPropagation()}>
+            <div className="p-4 border-b sticky top-0 bg-background">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="font-semibold text-sm">Manage Columns</h3>
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setShowColumnManager(false)}>
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground">Drag to reorder, check to show</p>
+            </div>
+            <ScrollArea className="h-[calc(100vh-140px)]">
+              <div className="p-4 space-y-2">
+                {columns.map((col, idx) => (
+                  <div
+                    key={col.id}
+                    draggable
+                    onDragStart={() => setDraggedColumn(col.id)}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={() => {
+                      if (draggedColumn) {
+                        const draggedIdx = columns.findIndex(c => c.id === draggedColumn);
+                        moveColumn(draggedIdx, idx);
+                      }
+                    }}
+                    className="flex items-center gap-2 p-2 rounded hover:bg-muted/50 group cursor-move transition-colors"
+                  >
+                    <GripVertical className="h-4 w-4 text-muted-foreground/40 group-hover:text-muted-foreground" />
+                    <Checkbox
+                      checked={col.visible}
+                      onCheckedChange={() => toggleColumnVisibility(col.id)}
+                      onClick={e => e.stopPropagation()}
+                    />
+                    <span className="text-sm flex-1 truncate">{col.label}</span>
+                    {col.visible ? (
+                      <Eye className="h-3 w-3 text-primary" />
+                    ) : (
+                      <EyeOff className="h-3 w-3 text-muted-foreground/40" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
+        </div>
+      )}
+
       {/* Main Content Area */}
       <div className="flex flex-1 overflow-hidden relative">
         {/* Table / List Section */}
@@ -268,17 +361,27 @@ export default function ProductsPage() {
                         />
                     </div>
                 )}
-                <div className="flex-1 px-2 cursor-pointer hover:text-foreground flex items-center gap-1">
-                    Product <ArrowUpDown className="h-3 w-3" />
-                </div>
-                {!selectedId && (
-                    <>
-                        <div className="w-32 px-2 cursor-pointer hover:text-foreground">Category</div>
-                        <div className="w-32 px-2 cursor-pointer hover:text-foreground">SKU</div>
-                        <div className="w-32 px-2 text-right cursor-pointer hover:text-foreground">Quantity on hand</div>
-                        <div className="w-24 px-2 text-right cursor-pointer hover:text-foreground">Price</div>
-                    </>
-                )}
+                {columns.filter(c => c.visible).map((col, idx) => {
+                  if (col.id === "product") {
+                    return (
+                      <div key={col.id} className="flex-1 px-2 cursor-pointer hover:text-foreground flex items-center gap-1">
+                        {col.label} <ArrowUpDown className="h-3 w-3" />
+                      </div>
+                    );
+                  }
+                  if (col.id === "price" || col.id === "quantity") {
+                    return (
+                      <div key={col.id} className="w-32 px-2 text-right cursor-pointer hover:text-foreground">
+                        {col.label}
+                      </div>
+                    );
+                  }
+                  return (
+                    <div key={col.id} className="w-32 px-2 cursor-pointer hover:text-foreground">
+                      {col.label}
+                    </div>
+                  );
+                })}
             </div>
 
             {/* Table Body */}
@@ -307,38 +410,58 @@ export default function ProductsPage() {
                                     </div>
                                 )}
                                 
-                                <div className="flex-1 px-2 min-w-0">
-                                    <div className="flex items-center gap-3">
-                                        <div className="h-9 w-9 rounded border bg-white shrink-0 overflow-hidden p-0.5">
+                                {columns.filter(c => c.visible).map((col) => {
+                                  if (col.id === "product") {
+                                    return (
+                                      <div key={col.id} className="flex-1 px-2 min-w-0">
+                                        <div className="flex items-center gap-3">
+                                          <div className="h-9 w-9 rounded border bg-white shrink-0 overflow-hidden p-0.5">
                                             <img src={product.image} alt="" className="h-full w-full object-cover rounded-sm" />
-                                        </div>
-                                        <div className="min-w-0">
+                                          </div>
+                                          <div className="min-w-0">
                                             <div className="font-medium text-sm truncate text-foreground group-hover:text-primary transition-colors">
-                                                {product.name}
+                                              {product.name}
                                             </div>
                                             <div className="text-xs text-muted-foreground font-mono truncate">
-                                                {product.sku}
+                                              {product.sku}
                                             </div>
+                                          </div>
                                         </div>
-                                    </div>
-                                </div>
-
-                                {!selectedId && (
-                                    <>
-                                        <div className="w-32 px-2 text-xs">
-                                            <Badge variant="secondary" className="font-normal text-muted-foreground bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100">
-                                                {product.category}
-                                            </Badge>
-                                        </div>
-                                        <div className="w-32 px-2 text-xs text-muted-foreground font-mono">{product.sku}</div>
-                                        <div className="w-32 px-2 text-right text-sm font-mono">
-                                            {product.stockLevel} <span className="text-xs text-muted-foreground">EA</span>
-                                        </div>
-                                        <div className="w-24 px-2 text-right text-sm font-medium">
-                                            ${product.price.toFixed(2)}
-                                        </div>
-                                    </>
-                                )}
+                                      </div>
+                                    );
+                                  }
+                                  if (col.id === "category") {
+                                    return (
+                                      <div key={col.id} className="w-32 px-2 text-xs">
+                                        <Badge variant="secondary" className="font-normal text-muted-foreground bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100">
+                                          {product.category}
+                                        </Badge>
+                                      </div>
+                                    );
+                                  }
+                                  if (col.id === "sku") {
+                                    return (
+                                      <div key={col.id} className="w-32 px-2 text-xs text-muted-foreground font-mono">
+                                        {product.sku}
+                                      </div>
+                                    );
+                                  }
+                                  if (col.id === "quantity") {
+                                    return (
+                                      <div key={col.id} className="w-32 px-2 text-right text-sm font-mono">
+                                        {product.stockLevel} <span className="text-xs text-muted-foreground">EA</span>
+                                      </div>
+                                    );
+                                  }
+                                  if (col.id === "price") {
+                                    return (
+                                      <div key={col.id} className="w-32 px-2 text-right text-sm font-medium">
+                                        ${product.price.toFixed(2)}
+                                      </div>
+                                    );
+                                  }
+                                  return null;
+                                })}
                             </div>
                         ))
                     )}
