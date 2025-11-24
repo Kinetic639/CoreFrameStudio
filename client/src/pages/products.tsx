@@ -236,11 +236,11 @@ export default function ProductsPage() {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
         {/* Table / List Section */}
         <div className={cn(
-          "flex-1 flex flex-col bg-muted/10 transition-all duration-300 ease-in-out overflow-hidden",
-          selectedId ? "w-[300px] flex-none border-r" : "w-full"
+          "flex flex-col bg-muted/10 transition-all duration-300 ease-in-out overflow-hidden h-full border-r",
+          selectedId ? "hidden lg:flex lg:w-[300px] lg:flex-none absolute lg:static inset-0 z-10 bg-background" : "w-full relative"
         )}>
             {/* Table Header */}
             <div className="flex items-center px-4 py-2 border-b bg-muted/30 text-xs font-medium text-muted-foreground sticky top-0 z-10">
@@ -341,46 +341,52 @@ export default function ProductsPage() {
 
         {/* Detail View (Split Panel) */}
         {selectedId && selectedProduct && (
-            <div className="flex-[2] flex flex-col bg-background border-l shadow-xl z-20 animate-in slide-in-from-right-4 duration-300">
+            <div className="flex-1 flex flex-col bg-background shadow-xl z-20 animate-in slide-in-from-right-4 duration-300 h-full w-full lg:w-auto absolute lg:static inset-0">
                 {/* Detail Header */}
-                <div className="h-14 border-b flex items-center justify-between px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
+                <div className="h-14 border-b flex items-center justify-between px-4 lg:px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
                     <div className="flex items-center gap-2">
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCloseDetail}>
-                            <X className="h-4 w-4" />
+                            <ArrowLeft className="h-4 w-4 lg:hidden" />
+                            <X className="h-4 w-4 hidden lg:block" />
                         </Button>
                         <Separator orientation="vertical" className="h-4" />
                         <span className="text-sm font-medium text-muted-foreground">Product Details</span>
                     </div>
                     
-                    <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="sm" className="h-8 text-destructive hover:text-destructive hover:bg-destructive/10">
+                    <div className="flex items-center gap-1 lg:gap-2">
+                         <Button variant="ghost" size="sm" className="h-8 text-destructive hover:text-destructive hover:bg-destructive/10 hidden sm:flex">
                             Deactivate
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-8 text-muted-foreground">
-                            Attachments
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground sm:hidden">
+                             <MoreHorizontal className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-8 text-muted-foreground">
-                            Copy
-                        </Button>
-                        <Button variant="ghost" size="sm" className="h-8 text-muted-foreground">
-                            Print labels
-                        </Button>
+                        <div className="hidden sm:flex items-center gap-2">
+                            <Button variant="ghost" size="sm" className="h-8 text-muted-foreground">
+                                Attachments
+                            </Button>
+                            <Button variant="ghost" size="sm" className="h-8 text-muted-foreground">
+                                Copy
+                            </Button>
+                            <Button variant="ghost" size="sm" className="h-8 text-muted-foreground">
+                                Print labels
+                            </Button>
+                        </div>
                     </div>
                 </div>
 
                 {/* Detail Content */}
-                <ScrollArea className="flex-1">
-                    <div className="p-8 max-w-4xl mx-auto">
-                        <div className="flex items-start gap-8 mb-8">
-                            <div className="h-48 w-48 rounded-lg border bg-muted/10 flex items-center justify-center shrink-0 overflow-hidden relative group">
+                <ScrollArea className="flex-1 w-full">
+                    <div className="p-4 lg:p-8 max-w-4xl mx-auto">
+                        <div className="flex flex-col md:flex-row items-start gap-6 lg:gap-8 mb-8">
+                            <div className="h-48 w-48 mx-auto md:mx-0 rounded-lg border bg-muted/10 flex items-center justify-center shrink-0 overflow-hidden relative group">
                                 <img src={selectedProduct.image} alt={selectedProduct.name} className="h-full w-full object-cover" />
                                 <div className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-1.5 py-0.5 rounded-sm">1</div>
                             </div>
                             
-                            <div className="flex-1 min-w-0 space-y-6">
+                            <div className="flex-1 min-w-0 space-y-6 w-full">
                                 <div>
-                                    <h1 className="text-2xl font-bold text-foreground mb-2">{selectedProduct.name}</h1>
-                                    <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+                                    <h1 className="text-xl lg:text-2xl font-bold text-foreground mb-2">{selectedProduct.name}</h1>
+                                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
                                         <span className="font-mono">SKU: {selectedProduct.sku}</span>
                                         <Badge variant="outline">{selectedProduct.category}</Badge>
                                     </div>
@@ -389,7 +395,7 @@ export default function ProductsPage() {
                                     </p>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-x-12 gap-y-4 text-sm">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4 text-sm">
                                     <div className="flex justify-between py-1 border-b border-dashed border-border/60">
                                         <span className="text-muted-foreground">Brand</span>
                                         <span className="font-medium">Acme Pro</span>
@@ -423,17 +429,17 @@ export default function ProductsPage() {
                         </div>
 
                         <Tabs defaultValue="overview" className="w-full">
-                            <div className="border-b mb-6">
-                                <TabsList className="bg-transparent p-0 h-auto gap-6">
-                                    <TabsTrigger value="overview" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground">Overview</TabsTrigger>
-                                    <TabsTrigger value="vendors" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground">Product vendors</TabsTrigger>
-                                    <TabsTrigger value="orders" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground">Order history</TabsTrigger>
-                                    <TabsTrigger value="movements" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground">Movement history</TabsTrigger>
+                            <div className="border-b mb-6 overflow-x-auto">
+                                <TabsList className="bg-transparent p-0 h-auto gap-6 w-full justify-start">
+                                    <TabsTrigger value="overview" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground whitespace-nowrap">Overview</TabsTrigger>
+                                    <TabsTrigger value="vendors" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground whitespace-nowrap">Product vendors</TabsTrigger>
+                                    <TabsTrigger value="orders" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground whitespace-nowrap">Order history</TabsTrigger>
+                                    <TabsTrigger value="movements" className="bg-transparent data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-full px-4 py-1.5 h-auto border border-transparent data-[state=active]:shadow-none text-muted-foreground whitespace-nowrap">Movement history</TabsTrigger>
                                 </TabsList>
                             </div>
 
                             <TabsContent value="overview" className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                                <div className="grid grid-cols-2 gap-6">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <Card className="bg-blue-600 text-white border-none shadow-lg relative overflow-hidden">
                                         <div className="absolute top-0 right-0 p-4 opacity-10">
                                             <Package className="h-32 w-32" />
@@ -487,7 +493,7 @@ export default function ProductsPage() {
                                             <div key={i} className="flex items-center justify-between bg-background p-3 rounded border text-sm">
                                                 <div className="flex items-center gap-2">
                                                     <MapPin className="h-4 w-4 text-muted-foreground" />
-                                                    <span>{loc.loc}</span>
+                                                    <span className="truncate max-w-[200px] sm:max-w-none">{loc.loc}</span>
                                                 </div>
                                                 <div className="font-mono font-medium">{loc.qty} EA</div>
                                             </div>
@@ -497,15 +503,15 @@ export default function ProductsPage() {
                             </TabsContent>
 
                             <TabsContent value="movements">
-                                <div className="rounded-md border">
-                                    <div className="bg-muted/30 px-4 py-2 text-xs font-medium text-muted-foreground grid grid-cols-12 gap-4">
+                                <div className="rounded-md border overflow-hidden">
+                                    <div className="bg-muted/30 px-4 py-2 text-xs font-medium text-muted-foreground grid grid-cols-12 gap-4 min-w-[500px]">
                                         <div className="col-span-2">Date</div>
                                         <div className="col-span-2">Type</div>
                                         <div className="col-span-4">Reference</div>
                                         <div className="col-span-2 text-right">Qty</div>
                                         <div className="col-span-2 text-right">Balance</div>
                                     </div>
-                                    <div className="divide-y">
+                                    <div className="divide-y min-w-[500px]">
                                         {[1, 2, 3, 4, 5].map((_, i) => (
                                             <div key={i} className="px-4 py-3 text-sm grid grid-cols-12 gap-4 items-center hover:bg-muted/10">
                                                 <div className="col-span-2 text-muted-foreground text-xs">Oct {24 - i}, 2025</div>
