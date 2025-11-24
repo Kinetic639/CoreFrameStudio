@@ -686,7 +686,7 @@ export default function ProductsPage() {
 
         {/* Detail View (Split Panel) */}
         {selectedId && selectedProduct && (
-            <div className="flex-1 flex flex-col bg-background shadow-xl z-20 animate-in slide-in-from-right-4 duration-300 h-full w-full lg:w-auto absolute lg:static inset-0">
+            <div className="flex-1 flex flex-col bg-background shadow-xl z-20 animate-in slide-in-from-right-96 duration-300 h-full absolute right-0 top-0 bottom-0 w-full lg:static lg:w-auto lg:relative lg:translate-x-0">
                 {/* Detail Header */}
                 <div className="h-14 border-b flex items-center justify-between px-4 lg:px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
                     <div className="flex items-center gap-2">
