@@ -170,3 +170,7 @@
 .detail-panel-animate {
   animation: slideInFromRight 0.3s ease-out forwards;
 }
+
+.detail-panel-none {
+  animation: none !important;
+}

@@ -205,7 +205,7 @@ export default function ClientsPage() {
       </div>
 
       <div className="flex flex-1 overflow-hidden relative">
-        <div className={cn("flex flex-col bg-muted/10 transition-all duration-300 ease-in-out overflow-hidden h-full border-r", selectedId ? "hidden lg:flex lg:w-[300px] lg:flex-none absolute lg:static inset-0 z-10 bg-background" : "w-full relative")}>
+        <div className="flex flex-col flex-1 bg-muted/10 overflow-hidden h-full border-r">
           <div className="flex items-center px-4 py-2 border-b bg-muted/30 text-xs font-medium text-muted-foreground sticky top-0 z-10">
             {columns.filter(c => c.visible).map(col => (
               <div key={col.id} className="flex-1 px-2">
@@ -239,8 +239,11 @@ export default function ClientsPage() {
           </div>
         </div>
 
-        {selectedId && selectedClient && (
-          <div className="flex flex-col bg-background border-l z-20 h-full w-full absolute inset-0 lg:static lg:relative lg:flex-1 lg:w-auto lg:inset-auto detail-panel-animate overflow-hidden">
+      </div>
+
+      {/* Detail Panel - Fixed overlay outside flex */}
+      {selectedId && selectedClient && (
+          <div className="fixed inset-0 lg:static lg:flex-1 bg-background border-l z-40 flex flex-col overflow-hidden detail-panel-animate lg:detail-panel-none">
             <div className="h-14 border-b flex items-center justify-between px-4 lg:px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCloseDetail}>
@@ -312,7 +315,6 @@ export default function ClientsPage() {
             </ScrollArea>
           </div>
         )}
-      </div>
     </div>
   );
 }
