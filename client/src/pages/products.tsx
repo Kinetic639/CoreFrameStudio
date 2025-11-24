@@ -126,6 +126,7 @@ export default function ProductsPage() {
     "location", "product-type", "category", "quantity-range"
   ]);
   const [showFilterManager, setShowFilterManager] = useState(false);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   
   const { toast } = useToast();
 
@@ -316,15 +317,34 @@ export default function ProductsPage() {
                 <div
                   key={col.id}
                   draggable
-                  onDragStart={() => setDraggedColumn(col.id)}
-                  onDragOver={(e) => e.preventDefault()}
+                  onDragStart={(e) => {
+                    setDraggedColumn(col.id);
+                    const emptyImage = new Image();
+                    e.dataTransfer?.setDragImage(emptyImage, 0, 0);
+                  }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragOverIndex(idx);
+                  }}
+                  onDragLeave={() => {
+                    setDragOverIndex(null);
+                  }}
                   onDrop={() => {
                     if (draggedColumn) {
                       const draggedIdx = columns.findIndex(c => c.id === draggedColumn);
                       moveColumn(draggedIdx, idx);
                     }
+                    setDragOverIndex(null);
+                    setDraggedColumn(null);
                   }}
-                  className="flex items-center gap-2 p-2 rounded hover:bg-muted/50 group cursor-move transition-colors"
+                  onDragEnd={() => {
+                    setDragOverIndex(null);
+                  }}
+                  className={cn(
+                    "flex items-center gap-2 p-2 rounded group cursor-move transition-all duration-150",
+                    draggedColumn === col.id ? "opacity-50" : "",
+                    dragOverIndex === idx ? "bg-primary/20 border-l-2 border-l-primary pl-[6px]" : "hover:bg-muted/50"
+                  )}
                 >
                   <GripVertical className="h-3 w-3 text-muted-foreground/40 group-hover:text-muted-foreground shrink-0" />
                   <Checkbox
