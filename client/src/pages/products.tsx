@@ -517,30 +517,45 @@ export default function ProductsPage() {
 
                             <TabsContent value="movements">
                                 <div className="rounded-md border overflow-hidden">
-                                    <div className="bg-muted/30 px-4 py-2 text-xs font-medium text-muted-foreground grid grid-cols-12 gap-4 min-w-[500px]">
-                                        <div className="col-span-2">Date</div>
-                                        <div className="col-span-2">Type</div>
-                                        <div className="col-span-4">Reference</div>
-                                        <div className="col-span-2 text-right">Qty</div>
-                                        <div className="col-span-2 text-right">Balance</div>
+                                    <div className="overflow-x-auto">
+                                        <div className="bg-muted/30 px-4 py-2 text-xs font-medium text-muted-foreground grid grid-cols-12 gap-4">
+                                            <div className="col-span-2">Date</div>
+                                            <div className="col-span-2">Type</div>
+                                            <div className="col-span-4">Reference</div>
+                                            <div className="col-span-2 text-right">Qty</div>
+                                            <div className="col-span-2 text-right">Balance</div>
+                                        </div>
                                     </div>
-                                    <div className="divide-y min-w-[500px]">
+                                    <div className="divide-y">
                                         {[1, 2, 3, 4, 5].map((_, i) => (
-                                            <div key={i} className="px-4 py-3 text-sm grid grid-cols-12 gap-4 items-center hover:bg-muted/10">
-                                                <div className="col-span-2 text-muted-foreground text-xs">Oct {24 - i}, 2025</div>
-                                                <div className="col-span-2">
+                                            <div key={i} className="px-4 py-3 text-sm space-y-2 sm:space-y-0 sm:grid sm:grid-cols-12 sm:gap-4 sm:items-center hover:bg-muted/10">
+                                                <div className="flex justify-between sm:col-span-2">
+                                                    <span className="sm:hidden text-muted-foreground text-xs font-medium">Date</span>
+                                                    <span className="text-muted-foreground text-xs">Oct {24 - i}, 2025</span>
+                                                </div>
+                                                <div className="flex justify-between sm:col-span-2">
+                                                    <span className="sm:hidden text-muted-foreground text-xs font-medium">Type</span>
                                                     <Badge variant="outline" className="font-normal text-xs">
                                                         {i % 2 === 0 ? "Sales Order" : "Purchase Order"}
                                                     </Badge>
                                                 </div>
-                                                <div className="col-span-4 text-blue-600 hover:underline cursor-pointer truncate">
-                                                    {i % 2 === 0 ? `SO-00493${i}` : `PO-00129${i}`}
+                                                <div className="flex justify-between sm:col-span-4">
+                                                    <span className="sm:hidden text-muted-foreground text-xs font-medium">Ref</span>
+                                                    <span className="text-blue-600 hover:underline cursor-pointer truncate">
+                                                        {i % 2 === 0 ? `SO-00493${i}` : `PO-00129${i}`}
+                                                    </span>
                                                 </div>
-                                                <div className={cn("col-span-2 text-right font-mono", i % 2 === 0 ? "text-red-600" : "text-emerald-600")}>
-                                                    {i % 2 === 0 ? "-" : "+"}{Math.floor(Math.random() * 20) + 1}
+                                                <div className="flex justify-between sm:col-span-2">
+                                                    <span className="sm:hidden text-muted-foreground text-xs font-medium">Qty</span>
+                                                    <div className={cn("font-mono", i % 2 === 0 ? "text-red-600" : "text-emerald-600")}>
+                                                        {i % 2 === 0 ? "-" : "+"}{Math.floor(Math.random() * 20) + 1}
+                                                    </div>
                                                 </div>
-                                                <div className="col-span-2 text-right font-mono text-muted-foreground">
-                                                    {selectedProduct.stockLevel - (i * 5)}
+                                                <div className="flex justify-between sm:col-span-2">
+                                                    <span className="sm:hidden text-muted-foreground text-xs font-medium">Balance</span>
+                                                    <div className="font-mono text-muted-foreground">
+                                                        {selectedProduct.stockLevel - (i * 5)}
+                                                    </div>
                                                 </div>
                                             </div>
                                         ))}
