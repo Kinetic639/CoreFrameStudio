@@ -29,7 +29,8 @@ import {
   Eye,
   EyeOff,
   FileText,
-  RotateCcw
+  RotateCcw,
+  Wrench
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -274,16 +275,6 @@ export default function ProductsPage() {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <Button 
-          variant="outline" 
-          size="sm" 
-          className="h-9 text-muted-foreground hover:text-foreground"
-          onClick={() => setShowColumnManager(!showColumnManager)}
-        >
-          <Layers className="h-4 w-4 mr-2" />
-          Columns
-        </Button>
-
         <div className="flex-1" />
 
         <div className="flex items-center gap-2">
@@ -302,6 +293,16 @@ export default function ProductsPage() {
 
       {/* Filters Bar - Wrapping */}
       <div className="bg-background border-b px-4 py-2 flex flex-wrap items-center gap-2 shrink-0">
+        <Button 
+          variant="outline" 
+          size="icon"
+          className="h-9 w-9 text-muted-foreground hover:text-foreground"
+          onClick={() => setShowColumnManager(!showColumnManager)}
+          title="Manage columns"
+        >
+          <Wrench className="h-4 w-4" />
+        </Button>
+
         {visibleFilters.includes("location") && (
           <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
             <MapPin className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
