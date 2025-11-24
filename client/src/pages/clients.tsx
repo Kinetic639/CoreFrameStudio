@@ -240,7 +240,7 @@ export default function ClientsPage() {
         </div>
 
         {selectedId && selectedClient && (
-          <div className="flex-1 flex flex-col bg-background border-l z-20 h-full w-full lg:static lg:relative lg:w-auto detail-panel-animate overflow-hidden">
+          <div className="flex flex-col bg-background border-l z-20 h-full w-full absolute inset-0 lg:static lg:relative lg:flex-1 lg:w-auto lg:inset-auto detail-panel-animate overflow-hidden">
             <div className="h-14 border-b flex items-center justify-between px-4 lg:px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCloseDetail}>
