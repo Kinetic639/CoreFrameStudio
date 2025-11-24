@@ -13,6 +13,7 @@ import {
   Edit,
   ClipboardCheck,
   ShoppingCart,
+  ShoppingBag,
   FileText,
   Users,
   Truck,

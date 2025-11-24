@@ -95,6 +95,8 @@ export default function ProductsPage() {
   // URL Query Params State
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedLocation, setSelectedLocation] = useState<string>("");
+  const [quantityRange, setQuantityRange] = useState<{ min: number; max: number } | null>(null);
   
   // Keep track of selected items for bulk actions
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -136,21 +138,31 @@ export default function ProductsPage() {
       const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             p.sku.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(p.category);
+      const matchesQuantity = !quantityRange || (p.stockLevel >= quantityRange.min && p.stockLevel <= quantityRange.max);
       
-      return matchesSearch && matchesCategory;
+      return matchesSearch && matchesCategory && matchesQuantity;
     });
-  }, [searchQuery, selectedCategories]);
+  }, [searchQuery, selectedCategories, quantityRange]);
 
   const selectedProduct = useMemo(() => 
     products.find(p => p.id === selectedId), 
   [selectedId]);
 
-  // Sync filters with URL (basic implementation)
+  // Sync filters with URL on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("q")) setSearchQuery(params.get("q") || "");
     if (params.get("categories")) {
         setSelectedCategories(params.get("categories")?.split(",") || []);
+    }
+    if (params.get("location")) {
+        setSelectedLocation(params.get("location") || "");
+    }
+    if (params.get("minQty") && params.get("maxQty")) {
+        setQuantityRange({
+            min: parseInt(params.get("minQty") || "0"),
+            max: parseInt(params.get("maxQty") || "9999")
+        });
     }
   }, []);
 
@@ -167,6 +179,37 @@ export default function ProductsPage() {
     const url = new URL(window.location.href);
     if (cats.length > 0) url.searchParams.set("categories", cats.join(","));
     else url.searchParams.delete("categories");
+    window.history.replaceState({}, "", url.toString());
+  };
+
+  const updateLocation = (loc: string) => {
+    setSelectedLocation(loc);
+    const url = new URL(window.location.href);
+    if (loc) url.searchParams.set("location", loc);
+    else url.searchParams.delete("location");
+    window.history.replaceState({}, "", url.toString());
+  };
+
+  const updateQuantityRange = (min: number, max: number) => {
+    setQuantityRange(min !== undefined && max !== undefined ? { min, max } : null);
+    const url = new URL(window.location.href);
+    if (min !== undefined && max !== undefined) {
+      url.searchParams.set("minQty", min.toString());
+      url.searchParams.set("maxQty", max.toString());
+    } else {
+      url.searchParams.delete("minQty");
+      url.searchParams.delete("maxQty");
+    }
+    window.history.replaceState({}, "", url.toString());
+  };
+
+  const clearAllFilters = () => {
+    setSearchQuery("");
+    setSelectedCategories([]);
+    setSelectedLocation("");
+    setQuantityRange(null);
+    const url = new URL(window.location.href);
+    url.search = "";
     window.history.replaceState({}, "", url.toString());
   };
 
@@ -215,6 +258,14 @@ export default function ProductsPage() {
   const resetFilters = () => {
     setVisibleFilters(["location", "product-type", "category", "quantity-range"]);
   };
+
+  const locations = ["Main Warehouse", "Chicago", "New York", "Los Angeles", "Houston"];
+  const quantityRanges = [
+    { label: "All", min: 0, max: 99999 },
+    { label: "Low (0-50)", min: 0, max: 50 },
+    { label: "Medium (51-200)", min: 51, max: 200 },
+    { label: "High (200+)", min: 200, max: 99999 },
+  ];
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] -m-6">
@@ -272,11 +323,11 @@ export default function ProductsPage() {
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={resetFilters}
+              onClick={clearAllFilters}
               className="text-xs justify-center text-muted-foreground cursor-pointer"
             >
               <RotateCcw className="h-3 w-3 mr-1" />
-              Reset filters
+              Clear all filters
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -286,7 +337,7 @@ export default function ProductsPage() {
         <div className="flex items-center gap-2">
             <div className="flex items-center">
                 <Switch id="variants" size="sm" />
-                <Label htmlFor="variants" className="ml-2 text-xs text-muted-foreground font-normal whitespace-nowrap">Show variants</Label>
+                <label htmlFor="variants" className="ml-2 text-xs text-muted-foreground font-normal whitespace-nowrap">Show variants</label>
             </div>
             <Button variant="outline" size="sm" className="h-9">
                 <Plus className="h-4 w-4 mr-1" /> New
@@ -368,11 +419,39 @@ export default function ProductsPage() {
         </Popover>
 
         {visibleFilters.includes("location") && (
-          <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
-            <MapPin className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
-            Location
-            <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" className={cn("h-9 font-normal", selectedLocation ? "text-primary bg-primary/10" : "text-muted-foreground")}>
+                <MapPin className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
+                Location
+                <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="start">
+              <DropdownMenuLabel>Filter by Location</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {locations.map(loc => (
+                <DropdownMenuItem 
+                  key={loc} 
+                  onSelect={(e) => e.preventDefault()}
+                  onClick={() => updateLocation(selectedLocation === loc ? "" : loc)}
+                >
+                  <Checkbox 
+                    checked={selectedLocation === loc}
+                    className="mr-2"
+                  />
+                  {loc}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem 
+                className="text-xs justify-center text-muted-foreground"
+                onClick={() => updateLocation("")}
+              >
+                Clear Filter
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
 
         {visibleFilters.includes("product-type") && (
@@ -428,11 +507,45 @@ export default function ProductsPage() {
         )}
 
         {visibleFilters.includes("quantity-range") && (
-          <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
-            <Hash className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
-            Quantity range
-            <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" className={cn("h-9 font-normal", quantityRange ? "text-primary bg-primary/10" : "text-muted-foreground")}>
+                <Hash className="h-3.5 w-3.5 mr-2 text-muted-foreground/70" />
+                Quantity range
+                <ChevronDown className="h-3 w-3 ml-1 opacity-50" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="start">
+              <DropdownMenuLabel>Filter by Quantity</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {quantityRanges.map(range => (
+                <DropdownMenuItem 
+                  key={range.label} 
+                  onSelect={(e) => e.preventDefault()}
+                  onClick={() => {
+                    if (quantityRange?.min === range.min && quantityRange?.max === range.max) {
+                      updateQuantityRange(undefined as any, undefined as any);
+                    } else {
+                      updateQuantityRange(range.min, range.max);
+                    }
+                  }}
+                >
+                  <Checkbox 
+                    checked={quantityRange?.min === range.min && quantityRange?.max === range.max}
+                    className="mr-2"
+                  />
+                  {range.label}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem 
+                className="text-xs justify-center text-muted-foreground"
+                onClick={() => updateQuantityRange(undefined as any, undefined as any)}
+              >
+                Clear Filter
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </div>
 
