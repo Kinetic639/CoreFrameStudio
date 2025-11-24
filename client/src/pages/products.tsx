@@ -240,19 +240,21 @@ export default function ProductsPage() {
         {/* Table / List Section */}
         <div className={cn(
           "flex-1 flex flex-col bg-muted/10 transition-all duration-300 ease-in-out overflow-hidden",
-          selectedId ? "w-1/3 max-w-md border-r" : "w-full"
+          selectedId ? "w-[300px] flex-none border-r" : "w-full"
         )}>
             {/* Table Header */}
             <div className="flex items-center px-4 py-2 border-b bg-muted/30 text-xs font-medium text-muted-foreground sticky top-0 z-10">
-                <div className="w-8 flex justify-center shrink-0">
-                    <Checkbox 
-                        checked={selectedItems.length === filteredProducts.length && filteredProducts.length > 0}
-                        onCheckedChange={(checked) => {
-                            if (checked) setSelectedItems(filteredProducts.map(p => p.id));
-                            else setSelectedItems([]);
-                        }}
-                    />
-                </div>
+                {!selectedId && (
+                    <div className="w-8 flex justify-center shrink-0">
+                        <Checkbox 
+                            checked={selectedItems.length === filteredProducts.length && filteredProducts.length > 0}
+                            onCheckedChange={(checked) => {
+                                if (checked) setSelectedItems(filteredProducts.map(p => p.id));
+                                else setSelectedItems([]);
+                            }}
+                        />
+                    </div>
+                )}
                 <div className="flex-1 px-2 cursor-pointer hover:text-foreground flex items-center gap-1">
                     Product <ArrowUpDown className="h-3 w-3" />
                 </div>
@@ -263,9 +265,6 @@ export default function ProductsPage() {
                         <div className="w-32 px-2 text-right cursor-pointer hover:text-foreground">Quantity on hand</div>
                         <div className="w-24 px-2 text-right cursor-pointer hover:text-foreground">Price</div>
                     </>
-                )}
-                {selectedId && (
-                    <div className="w-16 px-2 text-right">Qty</div>
                 )}
             </div>
 
@@ -286,12 +285,14 @@ export default function ProductsPage() {
                                     selectedId === product.id ? "bg-primary/5 hover:bg-primary/10 border-l-2 border-l-primary pl-[14px]" : "border-l-2 border-l-transparent"
                                 )}
                             >
-                                <div className="w-8 flex justify-center shrink-0" onClick={(e) => e.stopPropagation()}>
-                                    <Checkbox 
-                                        checked={selectedItems.includes(product.id)}
-                                        onCheckedChange={() => toggleSelection(product.id, { stopPropagation: () => {} } as any)}
-                                    />
-                                </div>
+                                {!selectedId && (
+                                    <div className="w-8 flex justify-center shrink-0" onClick={(e) => e.stopPropagation()}>
+                                        <Checkbox 
+                                            checked={selectedItems.includes(product.id)}
+                                            onCheckedChange={() => toggleSelection(product.id, { stopPropagation: () => {} } as any)}
+                                        />
+                                    </div>
+                                )}
                                 
                                 <div className="flex-1 px-2 min-w-0">
                                     <div className="flex items-center gap-3">
@@ -324,11 +325,6 @@ export default function ProductsPage() {
                                             ${product.price.toFixed(2)}
                                         </div>
                                     </>
-                                )}
-                                {selectedId && (
-                                    <div className="w-16 px-2 text-right text-xs font-medium bg-muted/30 rounded px-1.5 py-0.5 border">
-                                        {product.stockLevel}
-                                    </div>
                                 )}
                             </div>
                         ))
