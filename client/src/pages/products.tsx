@@ -53,6 +53,11 @@ import {
   SelectValue 
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { 
   products, 
   categories, 
@@ -293,15 +298,52 @@ export default function ProductsPage() {
 
       {/* Filters Bar - Wrapping */}
       <div className="bg-background border-b px-4 py-2 flex flex-wrap items-center gap-2 shrink-0">
-        <Button 
-          variant="outline" 
-          size="icon"
-          className="h-9 w-9 text-muted-foreground hover:text-foreground"
-          onClick={() => setShowColumnManager(!showColumnManager)}
-          title="Manage columns"
-        >
-          <Wrench className="h-4 w-4" />
-        </Button>
+        <Popover open={showColumnManager} onOpenChange={setShowColumnManager}>
+          <PopoverTrigger asChild>
+            <Button 
+              variant="outline" 
+              size="icon"
+              className="h-9 w-9 text-muted-foreground hover:text-foreground"
+              title="Manage columns"
+            >
+              <Wrench className="h-4 w-4" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-56 p-2" align="start">
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-muted-foreground px-2 py-1">Drag to reorder</p>
+              {columns.map((col, idx) => (
+                <div
+                  key={col.id}
+                  draggable
+                  onDragStart={() => setDraggedColumn(col.id)}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => {
+                    if (draggedColumn) {
+                      const draggedIdx = columns.findIndex(c => c.id === draggedColumn);
+                      moveColumn(draggedIdx, idx);
+                    }
+                  }}
+                  className="flex items-center gap-2 p-2 rounded hover:bg-muted/50 group cursor-move transition-colors"
+                >
+                  <GripVertical className="h-3 w-3 text-muted-foreground/40 group-hover:text-muted-foreground shrink-0" />
+                  <Checkbox
+                    checked={col.visible}
+                    onCheckedChange={() => toggleColumnVisibility(col.id)}
+                    onClick={e => e.stopPropagation()}
+                    className="shrink-0"
+                  />
+                  <span className="text-sm flex-1 truncate">{col.label}</span>
+                  {col.visible ? (
+                    <Eye className="h-3 w-3 text-primary shrink-0" />
+                  ) : (
+                    <EyeOff className="h-3 w-3 text-muted-foreground/40 shrink-0" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </PopoverContent>
+        </Popover>
 
         {visibleFilters.includes("location") && (
           <Button variant="ghost" size="sm" className="h-9 text-muted-foreground font-normal">
@@ -372,54 +414,6 @@ export default function ProductsPage() {
         )}
       </div>
 
-      {/* Column Manager Panel */}
-      {showColumnManager && (
-        <div className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm lg:fixed" onClick={() => setShowColumnManager(false)}>
-          <div className="absolute left-0 top-0 bottom-0 w-64 bg-background shadow-lg border-r" onClick={e => e.stopPropagation()}>
-            <div className="p-4 border-b sticky top-0 bg-background">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="font-semibold text-sm">Manage Columns</h3>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setShowColumnManager(false)}>
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-              <p className="text-xs text-muted-foreground">Drag to reorder, check to show</p>
-            </div>
-            <ScrollArea className="h-[calc(100vh-140px)]">
-              <div className="p-4 space-y-2">
-                {columns.map((col, idx) => (
-                  <div
-                    key={col.id}
-                    draggable
-                    onDragStart={() => setDraggedColumn(col.id)}
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={() => {
-                      if (draggedColumn) {
-                        const draggedIdx = columns.findIndex(c => c.id === draggedColumn);
-                        moveColumn(draggedIdx, idx);
-                      }
-                    }}
-                    className="flex items-center gap-2 p-2 rounded hover:bg-muted/50 group cursor-move transition-colors"
-                  >
-                    <GripVertical className="h-4 w-4 text-muted-foreground/40 group-hover:text-muted-foreground" />
-                    <Checkbox
-                      checked={col.visible}
-                      onCheckedChange={() => toggleColumnVisibility(col.id)}
-                      onClick={e => e.stopPropagation()}
-                    />
-                    <span className="text-sm flex-1 truncate">{col.label}</span>
-                    {col.visible ? (
-                      <Eye className="h-3 w-3 text-primary" />
-                    ) : (
-                      <EyeOff className="h-3 w-3 text-muted-foreground/40" />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </ScrollArea>
-          </div>
-        </div>
-      )}
 
       {/* Main Content Area */}
       <div className="flex flex-1 overflow-hidden relative">
