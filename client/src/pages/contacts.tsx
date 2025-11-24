@@ -200,7 +200,7 @@ export default function ContactsPage() {
       </div>
 
       <div className="flex flex-1 overflow-hidden relative">
-        <div className="flex flex-col flex-1 bg-muted/10 overflow-hidden h-full border-r">
+        <div className="flex flex-col flex-1 bg-muted/10 overflow-hidden h-full border-r relative">
           <div className="flex items-center px-4 py-2 border-b bg-muted/30 text-xs font-medium text-muted-foreground sticky top-0 z-10">
             {columns.filter(c => c.visible).map(col => (
               <div key={col.id} className="flex-1 px-2">
@@ -236,9 +236,10 @@ export default function ContactsPage() {
 
       </div>
 
-      {/* Detail Panel - Fixed overlay outside flex */}
+      {/* Detail Panel - Absolute overlay */}
       {selectedId && selectedContact && (
-          <div className="fixed inset-0 lg:static lg:flex-1 bg-background border-l z-40 flex flex-col overflow-hidden detail-panel-animate lg:detail-panel-none">
+          <div className="absolute inset-0 lg:static lg:relative lg:flex-1 bg-background border-l z-40 flex flex-col overflow-hidden detail-panel-animate"
+               style={{ top: 0, left: 0, right: 0, bottom: 0 }}>
             <div className="h-14 border-b flex items-center justify-between px-4 lg:px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCloseDetail}>

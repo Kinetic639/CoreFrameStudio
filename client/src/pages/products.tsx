@@ -399,7 +399,7 @@ export default function ProductsPage() {
           {/* List Container */}
           <div className="flex flex-1 overflow-hidden relative bg-background">
               {/* Table */}
-              <div className="flex flex-col flex-1 overflow-hidden">
+              <div className="flex flex-col flex-1 overflow-hidden relative">
                   {/* Header */}
                   <div className="flex items-center px-4 py-2 border-b bg-muted/30 text-xs font-medium text-muted-foreground sticky top-0 z-10 h-9">
                       {!selectedId && (
@@ -531,16 +531,10 @@ export default function ProductsPage() {
               </div>
           </div>
 
-          {/* Detail Panel - Outside flex container, fixed overlay */}
+          {/* Detail Panel - Absolute overlay */}
           {selectedId && selectedProduct && (
-              <div className="fixed inset-0 lg:static lg:flex-1 bg-background border-l z-40 flex flex-col overflow-hidden detail-panel-animate lg:detail-panel-none"
-                   style={{
-                       top: 'auto',
-                       bottom: 0,
-                       left: 0,
-                       right: 0,
-                       height: '100%',
-                   }}>
+              <div className="absolute inset-0 lg:static lg:relative lg:flex-1 bg-background border-l z-40 flex flex-col overflow-hidden detail-panel-animate"
+                   style={{ top: 0, left: 0, right: 0, bottom: 0 }}>
                   <div className="h-14 border-b flex items-center justify-between px-4 lg:px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
                       <div className="flex items-center gap-2">
                           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCloseDetail}>
