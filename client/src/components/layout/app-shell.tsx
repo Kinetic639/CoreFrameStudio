@@ -243,19 +243,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 flex flex-col min-w-0 bg-muted/20">
           {/* Top Header */}
           <header className="h-16 border-b bg-background px-6 flex items-center justify-between gap-4 shrink-0">
-            {/* Breadcrumbs */}
-            <div className="hidden md:flex items-center text-sm text-muted-foreground">
-              <span className="hover:text-foreground cursor-pointer">Home</span>
-              {location !== "/" && (
-                <>
-                  <ChevronRight className="h-4 w-4 mx-1" />
-                  <span className="font-medium text-foreground capitalize">
-                    {location.split("/").pop()?.replace("-", " ")}
-                  </span>
-                </>
-              )}
-            </div>
-
             {/* Global Search */}
             <div className="flex-1 max-w-xl relative">
               <div className="relative">
