@@ -397,9 +397,9 @@ export default function ProductsPage() {
           </div>
 
           {/* List Container */}
-          <div className="flex flex-1 overflow-hidden relative bg-background">
+          <div className={cn("flex flex-1 overflow-hidden relative bg-background", selectedId && selectedProduct && "flex-row")}>
               {/* Table */}
-              <div className="flex flex-col flex-1 overflow-hidden relative">
+              <div className={cn("flex flex-col overflow-hidden relative", selectedId && selectedProduct ? "flex-1 max-w-md border-r" : "flex-1")}>
                   {/* Header */}
                   <div className="flex items-center px-4 py-2 border-b bg-muted/30 text-xs font-medium text-muted-foreground sticky top-0 z-10 h-9">
                       {!selectedId && (
@@ -531,19 +531,16 @@ export default function ProductsPage() {
               </div>
           </div>
 
-          {/* Detail Panel - Absolute overlay */}
+          {/* Detail Panel - Right Column */}
           {selectedId && selectedProduct && (
-              <div className="absolute inset-0 lg:static lg:relative lg:flex-1 bg-background border-l z-40 flex flex-col overflow-hidden detail-panel-animate"
-                   style={{ top: 0, left: 0, right: 0, bottom: 0 }}>
-                  <div className="h-14 border-b flex items-center justify-between px-4 lg:px-6 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
+              <div className="flex-1 bg-background flex flex-col overflow-hidden">
+                  <div className="h-14 border-b flex items-center justify-between px-6 bg-background sticky top-0 z-10">
                       <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCloseDetail}>
-                              <ArrowLeft className="h-4 w-4 lg:hidden" />
-                              <X className="h-4 w-4 hidden lg:block" />
-                          </Button>
-                          <Separator orientation="vertical" className="h-4" />
                           <span className="text-sm font-medium text-muted-foreground">Product Details</span>
                       </div>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCloseDetail}>
+                          <X className="h-4 w-4" />
+                      </Button>
                   </div>
 
                   <ScrollArea className="flex-1 w-full">
