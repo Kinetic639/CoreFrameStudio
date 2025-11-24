@@ -1,38 +1,43 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { 
-  LayoutDashboard, 
-  Package, 
-  MapPin, 
-  ArrowRightLeft, 
-  ClipboardCheck, 
-  Users, 
-  Building2, 
-  LifeBuoy, 
-  Search, 
-  Bell, 
-  ChevronDown, 
-  LogOut,
+  Home,
+  Warehouse,
+  Archive,
+  ArrowRightLeft,
+  Package,
+  MapPin,
+  QrCode,
+  AlertTriangle,
+  Settings,
+  Edit,
+  ClipboardCheck,
+  ShoppingCart,
+  FileText,
+  Users,
+  Truck,
+  Inbox,
+  ScanLine,
+  Building2,
+  MessageSquare,
+  MessageCircle,
+  Megaphone,
+  Columns,
+  Calendar,
+  LifeBuoy,
+  Mail,
+  Shield,
+  CreditCard,
+  BarChart,
+  History,
+  Map,
+  Search,
+  Bell,
+  ChevronDown,
   Menu,
   X,
   ChevronRight,
-  Plus,
-  Truck,
-  FileText,
-  Settings,
-  Home,
-  ShoppingBag,
-  Warehouse,
-  TrendingUp,
-  MessageSquare,
-  LayoutGrid,
-  Calendar,
-  GitBranch,
-  UserCog,
-  BookOpen,
-  Mail,
-  Activity,
-  List
+  Plus
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
@@ -117,11 +122,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<string[]>(["warehouse"]);
+  const [expandedSubmenus, setExpandedSubmenus] = useState<string[]>([]);
   const { toast } = useToast();
 
   const toggleGroup = (groupId: string) => {
     setExpandedGroups(prev =>
       prev.includes(groupId) ? prev.filter(g => g !== groupId) : [...prev, groupId]
+    );
+  };
+
+  const toggleSubmenu = (submenuId: string) => {
+    setExpandedSubmenus(prev =>
+      prev.includes(submenuId) ? prev.filter(s => s !== submenuId) : [...prev, submenuId]
     );
   };
 
@@ -192,8 +204,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <SidebarItem 
               icon={Home} 
               label="Home" 
-              href="/" 
-              active={location === "/"} 
+              href="/dashboard/start" 
+              active={location === "/dashboard/start"} 
               collapsed={collapsed} 
             />
 
@@ -202,11 +214,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 onClick={() => toggleGroup("warehouse")}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors",
-                  expandedGroups.includes("warehouse") && "text-emerald-600"
+                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors"
                 )}
               >
-                <Package className="h-5 w-5 shrink-0 text-emerald-600" />
+                <Warehouse className="h-5 w-5 shrink-0" />
                 {!collapsed && (
                   <>
                     <span className="text-sm font-medium flex-1 text-left">Warehouse</span>
@@ -214,14 +225,86 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </>
                 )}
               </button>
-              {expandedGroups.includes("warehouse") && (
+              {expandedGroups.includes("warehouse") && !collapsed && (
                 <div className="pl-2 space-y-1">
-                  <SidebarItem icon={ShoppingBag} label="Products" href="/warehouse/products" active={location.startsWith("/warehouse/products")} collapsed={collapsed} />
-                  <SidebarItem icon={MapPin} label="Locations" collapsed={collapsed} disabled />
-                  <SidebarItem icon={ArrowRightLeft} label="Stock Movements" collapsed={collapsed} disabled />
-                  <SidebarItem icon={ClipboardCheck} label="Audits" collapsed={collapsed} disabled />
-                  <SidebarItem icon={Truck} label="Suppliers" collapsed={collapsed} disabled />
-                  <SidebarItem icon={FileText} label="Labels & Templates" collapsed={collapsed} disabled />
+                  {/* Inventory Submenu */}
+                  <div>
+                    <button
+                      onClick={() => toggleSubmenu("inventory")}
+                      className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors text-sm"
+                    >
+                      <Archive className="h-4 w-4 shrink-0" />
+                      <span className="flex-1 text-left">Inventory</span>
+                      <ChevronDown className={cn("h-3 w-3 transition-transform", expandedSubmenus.includes("inventory") ? "rotate-180" : "")} />
+                    </button>
+                    {expandedSubmenus.includes("inventory") && (
+                      <div className="pl-2 space-y-1">
+                        <SidebarItem icon={ArrowRightLeft} label="Movements" href="/dashboard/warehouse/inventory/movements" active={location === "/dashboard/warehouse/inventory/movements"} collapsed={collapsed} />
+                        <SidebarItem icon={Package} label="Products" href="/dashboard/warehouse/products" active={location === "/dashboard/warehouse/products"} collapsed={collapsed} />
+                        <SidebarItem icon={MapPin} label="Locations" href="/dashboard/warehouse/locations" active={location === "/dashboard/warehouse/locations"} collapsed={collapsed} />
+                        <SidebarItem icon={QrCode} label="Labels" href="/dashboard/warehouse/labels" active={location === "/dashboard/warehouse/labels"} collapsed={collapsed} />
+                        <SidebarItem icon={AlertTriangle} label="Alerts" href="/dashboard/warehouse/alerts" active={location === "/dashboard/warehouse/alerts"} collapsed={collapsed} />
+                        {/* Adjustments Nested Submenu */}
+                        <div className="pl-2">
+                          <button
+                            onClick={() => toggleSubmenu("adjustments")}
+                            className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors text-xs"
+                          >
+                            <Settings className="h-4 w-4 shrink-0" />
+                            <span className="flex-1 text-left">Adjustments</span>
+                            <ChevronDown className={cn("h-3 w-3 transition-transform", expandedSubmenus.includes("adjustments") ? "rotate-180" : "")} />
+                          </button>
+                          {expandedSubmenus.includes("adjustments") && (
+                            <div className="pl-2 space-y-1">
+                              <SidebarItem icon={ClipboardCheck} label="Audits" href="/dashboard/warehouse/audits" active={location === "/dashboard/warehouse/audits"} collapsed={collapsed} />
+                              <SidebarItem icon={Edit} label="Adjustments" href="/dashboard/warehouse/inventory/adjustments" active={location === "/dashboard/warehouse/inventory/adjustments"} collapsed={collapsed} />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Sales Submenu */}
+                  <div>
+                    <button
+                      onClick={() => toggleSubmenu("sales")}
+                      className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors text-sm"
+                    >
+                      <ShoppingCart className="h-4 w-4 shrink-0" />
+                      <span className="flex-1 text-left">Sales</span>
+                      <ChevronDown className={cn("h-3 w-3 transition-transform", expandedSubmenus.includes("sales") ? "rotate-180" : "")} />
+                    </button>
+                    {expandedSubmenus.includes("sales") && (
+                      <div className="pl-2 space-y-1">
+                        <SidebarItem icon={FileText} label="Sales Orders" href="/dashboard/warehouse/sales-orders" active={location === "/dashboard/warehouse/sales-orders"} collapsed={collapsed} />
+                        <SidebarItem icon={Users} label="Clients" href="/dashboard/warehouse/clients" active={location === "/dashboard/warehouse/clients"} collapsed={collapsed} />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Purchases Submenu */}
+                  <div>
+                    <button
+                      onClick={() => toggleSubmenu("purchases")}
+                      className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors text-sm"
+                    >
+                      <ShoppingCart className="h-4 w-4 shrink-0" />
+                      <span className="flex-1 text-left">Purchases</span>
+                      <ChevronDown className={cn("h-3 w-3 transition-transform", expandedSubmenus.includes("purchases") ? "rotate-180" : "")} />
+                    </button>
+                    {expandedSubmenus.includes("purchases") && (
+                      <div className="pl-2 space-y-1">
+                        <SidebarItem icon={FileText} label="Purchase Orders" href="/dashboard/warehouse/purchases" active={location === "/dashboard/warehouse/purchases"} collapsed={collapsed} />
+                        <SidebarItem icon={Inbox} label="Deliveries" href="/dashboard/warehouse/deliveries" active={location === "/dashboard/warehouse/deliveries"} collapsed={collapsed} />
+                        <SidebarItem icon={Truck} label="Suppliers" href="/dashboard/warehouse/suppliers/list" active={location === "/dashboard/warehouse/suppliers/list"} collapsed={collapsed} />
+                        <SidebarItem icon={ScanLine} label="Scan Delivery" href="/dashboard/warehouse/scanning/delivery" active={location === "/dashboard/warehouse/scanning/delivery"} collapsed={collapsed} />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Settings */}
+                  <SidebarItem icon={Settings} label="Settings" href="/dashboard/warehouse/settings" active={location === "/dashboard/warehouse/settings"} collapsed={collapsed} />
                 </div>
               )}
             </div>
@@ -231,11 +314,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 onClick={() => toggleGroup("teams")}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors",
-                  expandedGroups.includes("teams") && "text-purple-600"
+                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors"
                 )}
               >
-                <Users className="h-5 w-5 shrink-0 text-purple-600" />
+                <Users className="h-5 w-5 shrink-0" />
                 {!collapsed && (
                   <>
                     <span className="text-sm font-medium flex-1 text-left">Teams</span>
@@ -243,12 +325,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </>
                 )}
               </button>
-              {expandedGroups.includes("teams") && (
+              {expandedGroups.includes("teams") && !collapsed && (
                 <div className="pl-2 space-y-1">
-                  <SidebarItem icon={Users} label="Members" collapsed={collapsed} disabled />
-                  <SidebarItem icon={MessageSquare} label="Chat" collapsed={collapsed} disabled />
-                  <SidebarItem icon={LayoutGrid} label="Kanban" collapsed={collapsed} disabled />
-                  <SidebarItem icon={Calendar} label="Calendar" collapsed={collapsed} disabled />
+                  <SidebarItem icon={Building2} label="Organization Contacts" href="/dashboard/teams/contacts" active={location === "/dashboard/teams/contacts"} collapsed={collapsed} />
+                  
+                  {/* Communication Submenu */}
+                  <div>
+                    <button
+                      onClick={() => toggleSubmenu("communication")}
+                      className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors text-sm"
+                    >
+                      <MessageSquare className="h-4 w-4 shrink-0" />
+                      <span className="flex-1 text-left">Communication</span>
+                      <ChevronDown className={cn("h-3 w-3 transition-transform", expandedSubmenus.includes("communication") ? "rotate-180" : "")} />
+                    </button>
+                    {expandedSubmenus.includes("communication") && (
+                      <div className="pl-2 space-y-1">
+                        <SidebarItem icon={MessageCircle} label="Chat" href="/dashboard/teams/communication/chat" active={location === "/dashboard/teams/communication/chat"} collapsed={collapsed} />
+                        <SidebarItem icon={Megaphone} label="Announcements" href="/dashboard/announcements" active={location === "/dashboard/announcements"} collapsed={collapsed} />
+                      </div>
+                    )}
+                  </div>
+
+                  <SidebarItem icon={Columns} label="Kanban" href="/dashboard/teams/kanban" active={location === "/dashboard/teams/kanban"} collapsed={collapsed} />
+                  <SidebarItem icon={Calendar} label="Calendar" href="/dashboard/teams/calendar" active={location === "/dashboard/teams/calendar"} collapsed={collapsed} />
                 </div>
               )}
             </div>
@@ -258,11 +358,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 onClick={() => toggleGroup("organization")}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors",
-                  expandedGroups.includes("organization") && "text-indigo-600"
+                  "flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors"
                 )}
               >
-                <Building2 className="h-5 w-5 shrink-0 text-indigo-600" />
+                <Settings className="h-5 w-5 shrink-0" />
                 {!collapsed && (
                   <>
                     <span className="text-sm font-medium flex-1 text-left">Organization</span>
@@ -270,11 +369,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </>
                 )}
               </button>
-              {expandedGroups.includes("organization") && (
+              {expandedGroups.includes("organization") && !collapsed && (
                 <div className="pl-2 space-y-1">
-                  <SidebarItem icon={Building2} label="Profile" collapsed={collapsed} disabled />
-                  <SidebarItem icon={GitBranch} label="Branches" collapsed={collapsed} disabled />
-                  <SidebarItem icon={UserCog} label="Users & Roles" collapsed={collapsed} disabled />
+                  <SidebarItem icon={Building2} label="Profile" href="/dashboard/organization/profile" active={location === "/dashboard/organization/profile"} collapsed={collapsed} />
+                  <SidebarItem icon={MapPin} label="Branches" href="/dashboard/organization/branches" active={location === "/dashboard/organization/branches"} collapsed={collapsed} />
+                  
+                  {/* Users Submenu */}
+                  <div>
+                    <button
+                      onClick={() => toggleSubmenu("users")}
+                      className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors text-sm"
+                    >
+                      <Users className="h-4 w-4 shrink-0" />
+                      <span className="flex-1 text-left">Users</span>
+                      <ChevronDown className={cn("h-3 w-3 transition-transform", expandedSubmenus.includes("users") ? "rotate-180" : "")} />
+                    </button>
+                    {expandedSubmenus.includes("users") && (
+                      <div className="pl-2 space-y-1">
+                        <SidebarItem icon={Package} label="User List" href="/dashboard/organization/users/list" active={location === "/dashboard/organization/users/list"} collapsed={collapsed} />
+                        <SidebarItem icon={Mail} label="Invitations" href="/dashboard/organization/users/invitations" active={location === "/dashboard/organization/users/invitations"} collapsed={collapsed} />
+                        <SidebarItem icon={Shield} label="Roles" href="/dashboard/organization/users/roles" active={location === "/dashboard/organization/users/roles"} collapsed={collapsed} />
+                      </div>
+                    )}
+                  </div>
+
+                  <SidebarItem icon={CreditCard} label="Billing" href="/dashboard/organization/billing" active={location === "/dashboard/organization/billing"} collapsed={collapsed} />
                 </div>
               )}
             </div>
@@ -293,12 +412,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </>
                 )}
               </button>
-              {expandedGroups.includes("support") && (
+              {expandedGroups.includes("support") && !collapsed && (
                 <div className="pl-2 space-y-1">
-                  <SidebarItem icon={BookOpen} label="Help Center" collapsed={collapsed} disabled />
-                  <SidebarItem icon={Mail} label="Contact Support" collapsed={collapsed} disabled />
-                  <SidebarItem icon={Activity} label="System Status" collapsed={collapsed} disabled />
-                  <SidebarItem icon={List} label="Changelog" collapsed={collapsed} disabled />
+                  <SidebarItem icon={LifeBuoy} label="Help Center" href="/dashboard/support/help" active={location === "/dashboard/support/help"} collapsed={collapsed} />
+                  <SidebarItem icon={MessageSquare} label="Contact Support" href="/dashboard/support/contact" active={location === "/dashboard/support/contact"} collapsed={collapsed} />
+                  
+                  {/* Announcements Submenu */}
+                  <div>
+                    <button
+                      onClick={() => toggleSubmenu("support-announcements")}
+                      className="flex items-center gap-3 px-3 py-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent w-full transition-colors text-sm"
+                    >
+                      <Megaphone className="h-4 w-4 shrink-0" />
+                      <span className="flex-1 text-left">Announcements</span>
+                      <ChevronDown className={cn("h-3 w-3 transition-transform", expandedSubmenus.includes("support-announcements") ? "rotate-180" : "")} />
+                    </button>
+                    {expandedSubmenus.includes("support-announcements") && (
+                      <div className="pl-2 space-y-1">
+                        <SidebarItem icon={History} label="Changelog" href="/dashboard/support/announcements/changelog" active={location === "/dashboard/support/announcements/changelog"} collapsed={collapsed} />
+                        <SidebarItem icon={BarChart} label="System Status" href="/dashboard/support/announcements/status" active={location === "/dashboard/support/announcements/status"} collapsed={collapsed} />
+                        <SidebarItem icon={Map} label="Roadmap" href="/dashboard/support/announcements/roadmap" active={location === "/dashboard/support/announcements/roadmap"} collapsed={collapsed} />
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
@@ -317,11 +453,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Button>
               </div>
               <nav className="space-y-1 flex-1">
-                <SidebarItem icon={LayoutDashboard} label="Dashboard" href="/" active={location === "/"} onClick={toggleMobile} />
-                <SidebarItem icon={Package} label="Products" href="/warehouse/products" active={location.startsWith("/warehouse/products")} onClick={toggleMobile} />
-                <SidebarItem icon={MapPin} label="Locations" disabled />
-                <SidebarItem icon={ArrowRightLeft} label="Stock Movements" disabled />
-                <SidebarItem icon={ClipboardCheck} label="Audits" disabled />
+                <SidebarItem icon={Home} label="Home" href="/dashboard/start" active={location === "/dashboard/start"} onClick={toggleMobile} />
+                <SidebarItem icon={Package} label="Products" href="/dashboard/warehouse/products" active={location === "/dashboard/warehouse/products"} onClick={toggleMobile} />
+                <SidebarItem icon={MapPin} label="Locations" href="/dashboard/warehouse/locations" disabled />
+                <SidebarItem icon={ArrowRightLeft} label="Stock Movements" href="/dashboard/warehouse/inventory/movements" disabled />
+                <SidebarItem icon={ClipboardCheck} label="Audits" href="/dashboard/warehouse/audits" disabled />
               </nav>
             </div>
           </div>
@@ -362,12 +498,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-3">
               <Button variant="ghost" size="icon" className="relative text-muted-foreground">
                 <Bell className="h-5 w-5" />
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-red-500 rounded-full border border-background"></span>
+                <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-destructive rounded-full border border-background"></span>
               </Button>
               
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="icon" className="h-9 w-9 bg-red-500 hover:bg-red-600 text-white border-red-600 hover:border-red-700">
+                  <Button variant="outline" size="icon" className="h-9 w-9">
                     <Plus className="h-5 w-5" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -430,7 +566,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {/* Status Bar */}
           <footer className="h-8 bg-sidebar text-sidebar-foreground/80 text-xs flex items-center justify-between px-4 shrink-0 select-none">
             <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></div>
+              <div className="h-2 w-2 rounded-full bg-sidebar-accent animate-pulse"></div>
               <span>Connected</span>
             </div>
             <div className="hidden md:block opacity-70">
