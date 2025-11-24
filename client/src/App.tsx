@@ -15,7 +15,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Dashboard} />
         <Route path="/warehouse/products" component={ProductsPage} />
-        <Route path="/warehouse/products/:id" component={ProductDetailPage} />
+        <Route path="/warehouse/products/:id" component={ProductsPage} />
         <Route component={NotFound} />
       </Switch>
     </AppShell>
